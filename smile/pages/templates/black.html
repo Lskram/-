@@ -369,6 +369,28 @@
             text-align: center;
         }
 
+        /* 🎨 Logo CMM - มุมบนซ้าย ไม่กระทบ layout */
+        .logo-container {
+            position: absolute;
+            top: 0px;
+            left: 140px;
+            z-index: 500;
+            pointer-events: none;
+        }
+
+        .logo-container img {
+            height: 215px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+            transform: scale(1.05);
+        }
+
         /* 📱 Responsive สำหรับหน้าจอมือถือ */
         @media (max-width: 1024px) {
             .container {
@@ -384,6 +406,16 @@
                 width: 100%;
                 height: 400px;
                 margin: 0;
+            }
+
+            /* Logo responsive tablet */
+            .logo-container {
+                top: 15px;
+                left: 95px;
+            }
+
+            .logo-container img {
+                height: 130px;
             }
 
             /* Comments responsive */
@@ -433,6 +465,16 @@
             .left {
                 height: 300px;
                 padding: 15px;
+            }
+
+            /* Logo responsive mobile */
+            .logo-container {
+                top: 10px;
+                left: 65px;
+            }
+
+            .logo-container img {
+                height: 95px;
             }
 
             .comments-header h3 {
@@ -980,6 +1022,11 @@
         <source src="{% static 'pages/videos/background.mp4' %}" type="video/mp4">
     </video>
     <div class="video-overlay"></div>
+
+    <!-- 🎨 Logo CMM - มุมบนซ้าย -->
+    <div class="logo-container">
+        <img src="{% static 'pages/profile/CMM MEdia-Photoroom No BG.png' %}" alt="CMM Media">
+    </div>
 
     <div class="container">
 
