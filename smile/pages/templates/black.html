@@ -700,7 +700,11 @@
 
         // 🎬 YouTube IFrame API Ready
         function onYouTubeIframeAPIReady() {
+            console.log('YouTube IFrame API is ready, creating player...');
             player = new YT.Player('youtubeVideo', {
+                height: '100%',
+                width: '100%',
+                videoId: 'cIJQrqAHpZI',  // วิดีโอเริ่มต้น
                 playerVars: {
                     'rel': 0,              // ไม่แสดงวิดีโอแนะนำจากช่องอื่น
                     'modestbranding': 1,    // ซ่อนโลโก้ YouTube
