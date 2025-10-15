@@ -1048,6 +1048,20 @@
                 console.log('Auto-play prevented. Click anywhere to start music.');
             });
             resetCollapseTimer();
+
+            // ✅ Fallback: ตรวจสอบว่า YouTube API โหลดเสร็จแล้วหรือยัง
+            // ถ้า API โหลดเสร็จก่อนที่ onYouTubeIframeAPIReady() จะถูกเรียก (เกิดขึ้นหลัง F5)
+            // จะทำการสร้าง player เองทันที
+            setTimeout(function() {
+                if (typeof YT !== 'undefined' && YT.Player && !player) {
+                    console.log('⚠️ YouTube API already loaded, initializing player manually...');
+                    onYouTubeIframeAPIReady();
+                } else if (!player) {
+                    console.log('⏳ Waiting for YouTube API...');
+                } else {
+                    console.log('✅ Player already initialized');
+                }
+            }, 500); // รอ 500ms เพื่อให้ YouTube API โหลดเสร็จ
         });
     </script>
 
