@@ -269,6 +269,305 @@
                 font-size: 20px;
             }
         }
+
+        /* 🎴 Vertical Card Layout สำหรับ Video Cards */
+        .business-card.video-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            margin: 0 auto;
+        }
+
+        .business-card.video-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .business-card.video-card:hover {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .business-card.video-card:hover::before {
+            opacity: 1;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-radius: 0;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            filter: brightness(0.95);
+        }
+
+        .business-card.video-card:hover .video-thumbnail {
+            transform: scale(1.05);
+            filter: brightness(1.1) contrast(1.05);
+        }
+
+        .video-info {
+            padding: 15px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            min-height: 100px;
+        }
+
+        .video-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            color: white;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .business-card.video-card:hover .video-title {
+            color: #ffffff;
+            text-shadow:
+                0 2px 12px rgba(0, 0, 0, 0.9),
+                0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .video-channel {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .business-card.video-card:hover .video-channel {
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-platform {
+            font-size: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-top: 4px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: fit-content;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .business-card.video-card:hover .video-platform {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 1);
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Play icon อยู่กลาง thumbnail */
+        .business-card.video-card::after {
+            content: '▶';
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            font-size: 24px;
+            color: white;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 4px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .business-card.video-card:hover::after {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* 🟨 กล่องขวา - Video List Container */
+        .right.video-list {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 15px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+            max-height: 800px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* คอนเทนเนอร์ของวิดีโอ - Vertical Layout */
+        .video-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+            max-height: 750px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+            margin: auto;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Fade overlay บน */
+        .fade-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: transparent;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Fade overlay ล่าง */
+        .fade-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: transparent;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Scrollbar สำหรับกล่องขวา */
+        .video-list-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-list-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .video-list-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .video-list-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Meta info container */
+        .video-meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        /* Type badges */
+        .video-type-item {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .business-card.video-card:hover .video-type-item {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Remove play icon from template */
+        .video-play-icon {
+            display: none;
+        }
     </style>
 </head>
 
