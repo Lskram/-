@@ -1,17 +1,24 @@
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.conf import settings
+from django.views.decorators.cache import cache_page
 from videos.models import Video_Recommended, Caster
 import requests
 from datetime import datetime
 
-def black_page(request):
-    # ✅ ดึงข้อมูล Videos
-    videos = Video_Recommended.objects.all().order_by('-id')
 
-    # ✅ ดึงข้อมูล Casters พร้อม jobs (ใช้ prefetch_related เพื่อลด query)
-    # เรียงลำดับจาก created_at ใหม่สุดก่อน (GIFT C YOU ซ้าย, Shi Ozzy ขวา)
-    casters = Caster.objects.all().prefetch_related('jobs').order_by('-created_at')
+# ✅ Helper function เพื่อลด duplicate code
+def get_casters_optimized():
+    """ดึงข้อมูล Casters พร้อม jobs โดยใช้ prefetch_related เพื่อป้องกัน N+1 query"""
+    return Caster.objects.prefetch_related('jobs').all().order_by('-created_at')
+
+
+def black_page(request):
+    # ✅ ดึงข้อมูล Videos พร้อม prefetch types เพื่อป้องกัน N+1 query
+    videos = Video_Recommended.objects.prefetch_related('types').all().order_by('-id')
+
+    # ✅ ดึงข้อมูล Casters พร้อม jobs (ใช้ helper function)
+    casters = get_casters_optimized()
 
     # ✅ ส่งข้อมูลทั้งคู่ไปที่ template
     context = {
@@ -23,8 +30,8 @@ def black_page(request):
 
 
 def test_images_page(request):
-    # 🔍 หน้าทดสอบแสดงรูปภาพ Caster
-    casters = Caster.objects.all().prefetch_related('jobs').order_by('-created_at')
+    # 🔍 หน้าทดสอบแสดงรูปภาพ Caster (ใช้ helper function)
+    casters = get_casters_optimized()
 
     context = {
         'casters': casters,
@@ -33,10 +40,13 @@ def test_images_page(request):
     return render(request, 'test_images.html', context)
 
 
+@cache_page(60 * 60)  # Cache เป็นเวลา 1 ชั่วโมง (3600 วินาที) เพื่อลดการเรียก YouTube API
 def get_youtube_comments(request):
     """
-    API endpoint สำหรับดึง YouTube comments
+    API endpoint สำหรับดึง YouTube comments พร้อม caching
     GET /api/youtube-comments/?video_id=cIJQrqAHpZI
+
+    ✅ Cache: 1 ชั่วโมง เพื่อประหยัด YouTube API quota และเพิ่มความเร็ว
     """
     video_id = request.GET.get('video_id', 'cIJQrqAHpZI')  # Default video
 
