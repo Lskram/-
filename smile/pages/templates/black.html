@@ -5,7 +5,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
+
+    <!-- 🔍 SEO Meta Tags -->
+    <title>{{ SEO_META.title|default:"Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ" }}</title>
+    <meta name="description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย | ที่ปรึกษาธุรกิจออนไลน์ | Digital Marketing' }}">
+    <meta name="keywords" content="{{ SEO_META.keywords|default:'CMM, Crystal Music and Media, GIFTcyou, Thailand Dan Smile, ShiOzzy, Thai Pop, T-Pop, Girl Group Thailand, นักร้องไทย, ศิลปินไทย, เพลงใหม่ไทย, เพลงแดนซ์ไทย, Dance Performance, Official Music Video, ทีมไลฟ์สดมืออาชีพ, Shopee Live, TikTok Live, MCN ไทย, Digital Marketing, Influencer Marketing, KOL รีวิวสินค้า, YouTube Music, Spotify Thailand' }}">
+    <meta name="author" content="{{ SEO_META.author|default:'Crystal Music & Media' }}">
+    <meta name="robots" content="{{ SEO_META.robots|default:'index, follow' }}">
+    <meta name="language" content="{{ SEO_META.language|default:'th' }}">
+    <meta name="revisit-after" content="{{ SEO_META.revisit-after|default:'7 days' }}">
+    <link rel="canonical" href="{{ SEO_OG.url|default:SITE_URL }}">
+
+    <!-- 📱 Open Graph / Facebook / LINE / Instagram -->
+    <meta property="og:type" content="{{ SEO_OG.type|default:'website' }}">
+    <meta property="og:url" content="{{ SEO_OG.url|default:SITE_URL }}">
+    <meta property="og:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta property="og:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย' }}">
+    <meta property="og:image" content="{{ SEO_OG.image|default:SITE_URL }}/static/images/cmm-og-image.png">
+    <meta property="og:image:width" content="{{ SEO_OG.image:width|default:'1200' }}">
+    <meta property="og:image:height" content="{{ SEO_OG.image:height|default:'630' }}">
+    <meta property="og:image:alt" content="{{ SEO_OG.image:alt|default:'Crystal Music & Media - ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta property="og:site_name" content="{{ SEO_OG.site_name|default:'Crystal Music & Media' }}">
+    <meta property="og:locale" content="{{ SEO_OG.locale|default:'th_TH' }}">
+    {% if FACEBOOK_APP_ID %}<meta property="fb:app_id" content="{{ FACEBOOK_APP_ID }}">{% endif %}
+
+    <!-- 🐦 Twitter Card -->
+    <meta name="twitter:card" content="{{ SEO_TWITTER.card|default:'summary_large_image' }}">
+    <meta name="twitter:site" content="{{ SEO_TWITTER.site|default:'@CMMOfficial' }}">
+    <meta name="twitter:creator" content="{{ SEO_TWITTER.creator|default:'@CMMOfficial' }}">
+    <meta name="twitter:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta name="twitter:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ' }}">
+    <meta name="twitter:image" content="{{ SEO_OG.image|default:SITE_URL }}/static/images/cmm-og-image.png">
+
+    <!-- 🌐 JSON-LD Structured Data -->
+    {% if SEO_SCHEMAS_JSON %}
+    <script type="application/ld+json">
+    {{ SEO_SCHEMAS_JSON|safe }}
+    </script>
+    {% endif %}
+
+    <!-- 🎨 Theme Color -->
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="msapplication-TileColor" content="#1a1a2e">
 
     <style>
         * {

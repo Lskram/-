@@ -1,25 +1,38 @@
 # ================================================
-# 📦 Python Dependencies
+# 📦 Python Dependencies - Production Ready
 # ================================================
 
-# Django Framework
-Django>=4.2,<5.0
+# Django Framework (LTS Version)
+Django>=5.0,<6.0
 
-# Image Processing (ถ้าต้องการใช้ ImageField)
+# Image Processing
 Pillow>=10.0.0
 
 # HTTP Requests Library (สำหรับเรียก YouTube API)
 requests>=2.31.0
 
-# Environment Variables (สำหรับจัดการ API keys และ secrets)
+# Environment Variables Management (สำหรับจัดการ API keys และ secrets)
 python-decouple>=3.8
 
-# Database Adapter (ถ้าใช้ PostgreSQL)
+# Static Files Serving (WhiteNoise)
+whitenoise>=6.6.0
+
+# Production WSGI Server
+gunicorn>=21.2.0
+
+# Database Adapter (ถ้าใช้ PostgreSQL - uncomment ถ้าต้องการ)
 # psycopg2-binary>=2.9.0
 
-# Production Server
-# gunicorn>=21.2.0
+# ================================================
+# 🛠️ Development Tools (Optional - Install separately)
+# ================================================
+# pip install -r requirements-dev.txt
 
-# Development Tools (Optional)
+# Django Browser Reload (Development only)
+django-browser-reload>=1.12.1
+
+# Django Debug Toolbar
 # django-debug-toolbar>=4.2.0
+
+# Django Extensions
 # django-extensions>=3.2.0

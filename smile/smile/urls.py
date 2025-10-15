@@ -16,10 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from .seo_views import robots_txt, sitemap_xml
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('pages.urls')),              # หน้าเว็บหลัก
     path("__reload__/", include("django_browser_reload.urls")),
+    # SEO URLs
+    path('robots.txt', robots_txt, name='robots_txt'),
+    path('sitemap.xml', sitemap_xml, name='sitemap_xml'),
 ]
 

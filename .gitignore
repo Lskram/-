@@ -1,9 +1,70 @@
+# ================================================
+# Python & Django .gitignore
+# ================================================
+
+# Virtual Environment
 .venv/
-db.sqlite3
-*.pyc
+venv/
+env/
+ENV/
+*.virtualenv
+
+# Python Cache
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Django
 *.log
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+/media/
+
+# Environment Variables (IMPORTANT - Never commit!)
+.env
+.env.local
+.env.*.local
+.env.deploy
+
+# IDE & Editor
 .vscode/
 .idea/
-.env
+*.swp
+*.swo
+*~
 .DS_Store
+
+# OS Files
+Thumbs.db
+Desktop.ini
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# Build & Distribution
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Logs Directory
+logs/
+*.log
+
+# Temporary Files
+*.tmp
+*.bak
+*.backup
+
+# Security & Secrets (Double check!)
+secrets.json
+credentials.json
+*.pem
+*.key
+*.crt
