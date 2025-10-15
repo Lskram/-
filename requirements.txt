@@ -1,0 +1,22 @@
+# ================================================
+# 📦 Python Dependencies
+# ================================================
+
+# Django Framework
+Django>=4.2,<5.0
+
+# Image Processing (ถ้าต้องการใช้ ImageField)
+Pillow>=10.0.0
+
+# Database Adapter (ถ้าใช้ PostgreSQL)
+# psycopg2-binary>=2.9.0
+
+# Production Server
+# gunicorn>=21.2.0
+
+# Development Tools (Optional)
+# django-debug-toolbar>=4.2.0
+# django-extensions>=3.2.0
+
+# Environment Variables (Optional)
+# python-decouple>=3.8
