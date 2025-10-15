@@ -715,9 +715,62 @@
             });
         }
 
-        // 🎬 เมื่อ Player พร้อมใช้งาน
+        // 🎬 เมื่อ Player พร้อมใช้งาน - ตั้งค่า event listeners สำหรับการ์ดวิดีโอ
         function onPlayerReady(event) {
             console.log('YouTube Player is ready');
+
+            // ตั้งค่า click event สำหรับการ์ดวิดีโอ
+            setupVideoCardListeners();
+        }
+
+        // 🎬 ตั้งค่า event listeners สำหรับการ์ดวิดีโอ
+        function setupVideoCardListeners() {
+            const videoCards = document.querySelectorAll('.video-card');
+            console.log('Setting up video card listeners, found:', videoCards.length, 'cards');
+
+            videoCards.forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // ดึง URL จาก data-video-url attribute
+                    const videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl;
+                    console.log('Video URL clicked:', videoUrl);
+
+                    if (videoUrl) {
+                        const videoId = getYouTubeVideoId(videoUrl);
+                        console.log('Extracted video ID:', videoId);
+
+                        if (videoId && player && player.loadVideoById) {
+                            // ใช้ YouTube API loadVideoById() แทนการเปลี่ยน src
+                            // จะใช้พารามิเตอร์ที่กำหนดไว้ใน playerVars (rel=0, modestbranding=1, etc.)
+                            player.loadVideoById({
+                                videoId: videoId,
+                                startSeconds: 0
+                            });
+                            console.log('Loaded video ID:', videoId);
+
+                            // Visual feedback
+                            this.style.transform = 'scale(0.95)';
+                            this.style.transition = 'transform 0.2s';
+                            setTimeout(() => {
+                                this.style.transform = '';
+                            }, 200);
+
+                            // Scroll to center if needed
+                            const centerElement = document.querySelector('.center');
+                            if (centerElement) {
+                                centerElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        } else {
+                            console.error('Could not load video. Player:', player, 'Video ID:', videoId);
+                        }
+                    } else {
+                        console.error('No video URL found on card');
+                    }
+                });
+            });
         }
 
         // 🎬 ตรวจจับสถานะของ YouTube Player
@@ -763,58 +816,6 @@
             return null;
         }
 
-        // 🎬 เมื่อคลิกที่การ์ดวิดีโอ ให้เปลี่ยนวิดีโอที่กล่องกลาง
-        document.addEventListener('DOMContentLoaded', function() {
-            // รอให้ DOM โหลดเสร็จ
-            setTimeout(() => {
-                const videoCards = document.querySelectorAll('.video-card');
-                console.log('Found video cards:', videoCards.length);
-
-                videoCards.forEach(card => {
-                    card.style.cursor = 'pointer';
-                    card.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-
-                        // ดึง URL จาก data-video-url attribute
-                        const videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl;
-                        console.log('Video URL clicked:', videoUrl);
-
-                        if (videoUrl) {
-                            const videoId = getYouTubeVideoId(videoUrl);
-                            console.log('Extracted video ID:', videoId);
-
-                            if (videoId && player && player.loadVideoById) {
-                                // ใช้ YouTube API loadVideoById() แทนการเปลี่ยน src
-                                // จะใช้พารามิเตอร์ที่กำหนดไว้ใน playerVars (rel=0, modestbranding=1, etc.)
-                                player.loadVideoById({
-                                    videoId: videoId,
-                                    startSeconds: 0
-                                });
-                                console.log('Loaded video ID:', videoId);
-
-                                // Visual feedback
-                                this.style.transform = 'scale(0.95)';
-                                this.style.transition = 'transform 0.2s';
-                                setTimeout(() => {
-                                    this.style.transform = '';
-                                }, 200);
-
-                                // Scroll to center if needed
-                                const centerElement = document.querySelector('.center');
-                                if (centerElement) {
-                                    centerElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                }
-                            } else {
-                                console.error('Could not load video. Player:', player, 'Video ID:', videoId);
-                            }
-                        } else {
-                            console.error('No video URL found on card');
-                        }
-                    });
-                });
-            }, 500); // รอ 500ms ให้ DOM โหลดครบ
-        });
 
 
         function collapseControls() {
