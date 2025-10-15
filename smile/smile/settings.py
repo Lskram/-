@@ -125,3 +125,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# YouTube Data API v3 Configuration
+# Get your API key from: https://console.cloud.google.com/apis/credentials
+# Enable YouTube Data API v3 in your Google Cloud project
+YOUTUBE_API_KEY = 'AIzaSyCnYU0aflGBxU-7neuaMFBdY49N5B-WnnA'  # YouTube Data API v3
