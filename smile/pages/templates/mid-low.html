@@ -656,9 +656,9 @@
     <!-- การ์ด Caster -->
     <div class="bottom-card">
         <!-- รูปภาพโปรไฟล์ -->
-        <img src="{{ caster.image_url|default:'https://ui-avatars.com/api/?name='|add:caster.name|add:'&size=150&background=667eea&color=fff' }}"
+        <img src="{{ caster.image_url|safe }}"
             alt="{{ caster.name }}" class="bottom-card-image"
-            onerror="this.src='https://ui-avatars.com/api/?name=User&size=150&background=cccccc&color=333';">
+            onerror="this.src='https://ui-avatars.com/api/?name={{ caster.name }}&size=150&background=667eea&color=fff';">
 
         <div class="bottom-card-info">
             <!-- ชื่อ Caster -->
