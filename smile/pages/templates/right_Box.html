@@ -20,16 +20,16 @@
                     {{ video.title }}
                 </div>
 
-                <!-- ชื่อศิลปิน/ช่อง -->
-                <div class="video-channel">
-                    {{ video.artist }}
-                </div>
-
-                <!-- แพลตฟอร์มและประเภท -->
+                <!-- แพลตฟอร์ม, ศิลปิน และประเภท -->
                 <div class="video-meta-info">
                     <!-- Platform -->
                     <div class="video-platform">
                         {{ video.platform }}
+                    </div>
+
+                    <!-- ชื่อศิลปิน - Badge สีชมพูคล้าย Youtube -->
+                    <div class="video-artist-badge">
+                        {{ video.artist }}
                     </div>
 
                     <!-- Types - แต่ละ type แยก badge -->
