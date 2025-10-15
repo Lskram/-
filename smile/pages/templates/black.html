@@ -701,10 +701,23 @@
         // 🎬 YouTube IFrame API Ready
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtubeVideo', {
+                playerVars: {
+                    'rel': 0,              // ไม่แสดงวิดีโอแนะนำจากช่องอื่น
+                    'modestbranding': 1,    // ซ่อนโลโก้ YouTube
+                    'fs': 1,                // อนุญาตให้เต็มจอ
+                    'enablejsapi': 1,       // เปิดใช้งาน JavaScript API
+                    'vq': 'hd1080'          // คุณภาพวิดีโอ HD
+                },
                 events: {
+                    'onReady': onPlayerReady,
                     'onStateChange': onPlayerStateChange
                 }
             });
+        }
+
+        // 🎬 เมื่อ Player พร้อมใช้งาน
+        function onPlayerReady(event) {
+            console.log('YouTube Player is ready');
         }
 
         // 🎬 ตรวจจับสถานะของ YouTube Player
@@ -720,6 +733,15 @@
                 if (musicWasPausedByVideo && audio.paused) {
                     audio.play();
                     musicWasPausedByVideo = false;
+                }
+            }
+            // YT.PlayerState.PLAYING = 1 (วิดีโอกำลังเล่น)
+            else if (event.data === YT.PlayerState.PLAYING) {
+                console.log('Video is playing');
+                // หยุดเพลงพื้นหลังเมื่อวิดีโอเริ่มเล่น
+                if (audio && !audio.paused) {
+                    audio.pause();
+                    musicWasPausedByVideo = true;
                 }
             }
         }
@@ -762,21 +784,14 @@
                             const videoId = getYouTubeVideoId(videoUrl);
                             console.log('Extracted video ID:', videoId);
 
-                            if (videoId && youtubeIframe) {
-                                // เปลี่ยน src ของ iframe พร้อมพารามิเตอร์:
-                                // - rel=0: ไม่แสดงวิดีโอแนะนำจากช่องอื่น
-                                // - modestbranding=1: ซ่อนโลโก้ YouTube
-                                // - fs=1: อนุญาตให้เต็มจอ
-                                // - autoplay=1: เล่นอัตโนมัติ
-                                const newSrc = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&vq=hd1080&hd=1&autoplay=1&rel=0&modestbranding=1&fs=1`;
-                                youtubeIframe.src = newSrc;
-                                console.log('Changed iframe src to:', newSrc);
-
-                                // หยุดเพลงพื้นหลัง
-                                if (audio && !audio.paused) {
-                                    audio.pause();
-                                    musicWasPausedByVideo = true;
-                                }
+                            if (videoId && player && player.loadVideoById) {
+                                // ใช้ YouTube API loadVideoById() แทนการเปลี่ยน src
+                                // จะใช้พารามิเตอร์ที่กำหนดไว้ใน playerVars (rel=0, modestbranding=1, etc.)
+                                player.loadVideoById({
+                                    videoId: videoId,
+                                    startSeconds: 0
+                                });
+                                console.log('Loaded video ID:', videoId);
 
                                 // Visual feedback
                                 this.style.transform = 'scale(0.95)';
@@ -791,7 +806,7 @@
                                     centerElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
                                 }
                             } else {
-                                console.error('Could not extract video ID from:', videoUrl);
+                                console.error('Could not load video. Player:', player, 'Video ID:', videoId);
                             }
                         } else {
                             console.error('No video URL found on card');
@@ -801,18 +816,6 @@
             }, 500); // รอ 500ms ให้ DOM โหลดครบ
         });
 
-        // ตรวจจับเมื่อผู้ใช้คลิกที่วิดีโอ YouTube
-        youtubeIframe.addEventListener('load', function () {
-            const middleSection = document.querySelector('.middle-section');
-            if (middleSection) {
-                middleSection.addEventListener('click', function () {
-                    if (!audio.paused) {
-                        audio.pause();
-                        musicWasPausedByVideo = true;
-                    }
-                });
-            }
-        });
 
         function collapseControls() {
             musicControls.classList.add('collapsed');
