@@ -681,6 +681,9 @@
 
     </div>
 
+    <!-- Load YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
     <script>
         const audio = document.getElementById('bgMusic');
         const muteBtn = document.getElementById('muteBtn');
@@ -690,9 +693,36 @@
         const youtubeIframe = document.getElementById('youtubeVideo');
         let collapseTimeout;
         let musicWasPausedByVideo = false;
+        let player; // YouTube Player object
 
         // ตั้งค่าเริ่มต้น
         audio.volume = 0.5;
+
+        // 🎬 YouTube IFrame API Ready
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtubeVideo', {
+                events: {
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        // 🎬 ตรวจจับสถานะของ YouTube Player
+        function onPlayerStateChange(event) {
+            // YT.PlayerState.ENDED = 0 (วิดีโอเล่นจบ)
+            if (event.data === YT.PlayerState.ENDED) {
+                console.log('Video ended, stopping at first frame');
+                // หยุดวิดีโอและกลับไปที่เฟรมแรก (0 วินาที)
+                player.seekTo(0);
+                player.pauseVideo();
+
+                // เปิดเพลงพื้นหลังอีกครั้ง
+                if (musicWasPausedByVideo && audio.paused) {
+                    audio.play();
+                    musicWasPausedByVideo = false;
+                }
+            }
+        }
 
         // 🎬 ฟังก์ชันสำหรับแปลง URL เป็น YouTube Video ID
         function getYouTubeVideoId(url) {
@@ -733,8 +763,12 @@
                             console.log('Extracted video ID:', videoId);
 
                             if (videoId && youtubeIframe) {
-                                // เปลี่ยน src ของ iframe
-                                const newSrc = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&vq=hd1080&hd=1&autoplay=1`;
+                                // เปลี่ยน src ของ iframe พร้อมพารามิเตอร์:
+                                // - rel=0: ไม่แสดงวิดีโอแนะนำจากช่องอื่น
+                                // - modestbranding=1: ซ่อนโลโก้ YouTube
+                                // - fs=1: อนุญาตให้เต็มจอ
+                                // - autoplay=1: เล่นอัตโนมัติ
+                                const newSrc = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&vq=hd1080&hd=1&autoplay=1&rel=0&modestbranding=1&fs=1`;
                                 youtubeIframe.src = newSrc;
                                 console.log('Changed iframe src to:', newSrc);
 
@@ -769,12 +803,15 @@
 
         // ตรวจจับเมื่อผู้ใช้คลิกที่วิดีโอ YouTube
         youtubeIframe.addEventListener('load', function () {
-            document.querySelector('.middle-section').addEventListener('click', function () {
-                if (!audio.paused) {
-                    audio.pause();
-                    musicWasPausedByVideo = true;
-                }
-            });
+            const middleSection = document.querySelector('.middle-section');
+            if (middleSection) {
+                middleSection.addEventListener('click', function () {
+                    if (!audio.paused) {
+                        audio.pause();
+                        musicWasPausedByVideo = true;
+                    }
+                });
+            }
         });
 
         function collapseControls() {
