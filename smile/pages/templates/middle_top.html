@@ -1,161 +1,174 @@
 <style>
-    /* 📦 กล่อง 5 กล่องด้านบน */
+    /* 📦 กล่อง 5 กล่องด้านบน - แสดง 1 แถวเท่านั้น */
     .top-boxes {
         display: grid;
-        grid-template-columns: var(--platform-grid-columns);
-        gap: var(--platform-container-gap);
-        width: var(--platform-container-width);
-        height: var(--platform-container-height);
-        margin: 0 auto;
-        align-items: var(--platform-container-align);
-        justify-items: var(--platform-container-justify);
+        grid-template-columns: repeat(5, 1fr); /* ⭐ บังคับ 5 คอลัมน์ */
+        grid-template-rows: 1fr; /* ⭐ บังคับ 1 แถวเท่านั้น */
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+        justify-items: center;
+        overflow: visible;
+        position: relative;
+        box-sizing: border-box;
     }
 
     .top-box {
-        background: var(--box-bg-color);
-        border: var(--box-border-width) solid transparent;
-        border-radius: var(--box-border-radius);
-        padding: var(--box-padding);
+        background: transparent;
+        border: 0;
+        border-radius: 15px;
+        padding: 8px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: var(--box-gap);
-        transition: all var(--box-transition-speed);
-        width: var(--box-width);
-        height: var(--box-height);
+        gap: 4px;
+        transition: all 0.3s;
+        width: 100%;
+        height: 100%;
         text-decoration: none;
         color: white;
         position: relative;
         overflow: visible;
+        box-sizing: border-box;
     }
 
     .top-box:hover {
-        transform: translateY(var(--box-translateY-hover)) scale(var(--box-scale-hover));
-        background: var(--box-bg-color-hover);
+        transform: translateY(-5px) scale(1.05);
+        background: rgba(255, 255, 255, 0.05);
     }
 
-    /* Focus state สำหรับ accessibility */
+    /* Focus state */
     .top-box:focus {
-        outline: var(--focus-outline-width) solid var(--focus-outline-color);
-        outline-offset: var(--focus-outline-offset);
+        outline: 3px solid rgba(100, 200, 255, 0.8);
+        outline-offset: 2px;
     }
 
-    /* Tooltip กล่องข้อความ */
+    /* ⭐ Tooltip - แสดงด้านล่างใกล้ไอคอน */
     .top-box::after {
         content: attr(data-tooltip);
         position: absolute;
-        bottom: calc(-35px - var(--focus-outline-offset));
+        bottom: -20px; /* ⭐ ลดลงจาก -30px เป็น -25px */
         left: 50%;
         transform: translateX(-50%);
-        background: var(--tooltip-bg-color);
-        color: var(--tooltip-text-color);
-        padding: var(--tooltip-padding);
-        border-radius: var(--tooltip-border-radius);
-        font-size: 12px;
+        background: rgba(0, 0, 0, 0.95);
+        color: white;
+        padding: 5px 10px; /* ⭐ ลด padding */
+        border-radius: 6px; /* ⭐ ลดความโค้ง */
+        font-size: 10px; /* ⭐ ลดขนาดฟอนต์ */
+        font-weight: 600;
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
-        transition: opacity var(--tooltip-transition-speed);
-        z-index: 10;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.6),
+            0 0 10px rgba(100, 200, 255, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        letter-spacing: 0.3px; /* ⭐ ลดลง */
     }
 
     .top-box:hover::after {
         opacity: 1;
+        bottom: -10px; /* ⭐ ปรับตาม (ห่างแค่ 10px จากตำแหน่งเริ่มต้น) */
     }
 
-    /* ไอคอน/โลโก้ */
+    /* ⭐ ไอคอน/โลโก้ - ปรับขนาดให้พอดีกับพื้นที่ */
     .top-box img {
-        width: var(--icon-size);
-        height: var(--icon-size);
+        width: 100%; /* ⭐ ใช้ % แทน px */
+        height: auto; /* ⭐ ปรับอัตโนมัติ */
+        max-width: 45px; /* ⭐ จำกัดขนาดสูงสุด */
+        max-height: 45px; /* ⭐ จำกัดขนาดสูงสุด */
         object-fit: contain;
-        filter: var(--icon-filter);
-        transition: all var(--icon-transition-speed);
-        image-rendering: var(--icon-rendering-quality);
+        transition: all 0.3s;
+        image-rendering: optimizeQuality;
+        filter: brightness(0) invert(1) opacity(0.9) 
+                drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)); /* ⭐ แสงเรือง */
     }
 
     .top-box:hover img {
-        filter: var(--icon-filter-hover);
-        transform: scale(var(--icon-scale-hover));
+        filter: brightness(0) invert(1) opacity(1) 
+                drop-shadow(0 0 12px rgba(255, 255, 255, 0.9)) 
+                drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+        transform: scale(1.15);
     }
 
-    /* เอฟเฟกต์แสงเรือง */
-    .top-box:hover img {
-        filter: var(--icon-filter-hover) 
-                drop-shadow(0 0 15px var(--icon-glow-color-hover)) 
-                drop-shadow(0 0 25px var(--icon-glow-color-strong));
-    }
-
-    /* สไตล์พิเศษสำหรับ Joox SVG */
+    /* ⭐ สไตล์พิเศษสำหรับ Joox SVG */
     .joox-icon {
-        width: var(--joox-icon-size);
-        height: var(--joox-icon-size);
-        filter: drop-shadow(0 0 8px var(--icon-glow-color));
-        transition: all var(--icon-transition-speed);
+        width: 100%; /* ⭐ ใช้ % */
+        height: auto; /* ⭐ ปรับอัตโนมัติ */
+        max-width: 60px; /* ⭐ จำกัดขนาดสูงสุด */
+        max-height: 60px; /* ⭐ จำกัดขนาดสูงสุด */
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)); /* ⭐ แสงเรือง */
+        transition: all 0.3s;
     }
 
     .top-box:hover .joox-icon {
-        filter: drop-shadow(0 0 15px var(--icon-glow-color-hover)) 
-                drop-shadow(0 0 25px var(--icon-glow-color-strong));
-        transform: scale(var(--icon-scale-hover));
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9)) 
+                drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+        transform: scale(1.15);
     }
 
     /* 📱 Responsive */
     @media (max-width: 1024px) {
         .top-boxes {
-            grid-template-columns: var(--platform-grid-columns-tablet);
-            width: var(--platform-container-width-tablet);
-            height: auto;
-            gap: var(--platform-container-gap-tablet);
+            grid-template-columns: repeat(3, 1fr); /* ⭐ 3 คอลัมน์ */
+            grid-template-rows: auto auto; /* ⭐ 2 แถว */
+            gap: 10px;
         }
 
         .top-box {
-            height: var(--box-height-tablet);
-            width: 100%;
+            padding: 6px;
         }
 
         .top-box img {
-            width: var(--icon-size-tablet);
-            height: var(--icon-size-tablet);
+            max-width: 40px;
+            max-height: 40px;
         }
 
         .joox-icon {
-            width: var(--joox-icon-size-tablet);
-            height: var(--joox-icon-size-tablet);
+            max-width: 55px;
+            max-height: 55px;
+        }
+
+        .top-box::after {
+            font-size: 10px;
+            padding: 3px 8px;
         }
     }
 
     @media (max-width: 640px) {
         .top-boxes {
-            grid-template-columns: var(--platform-grid-columns-mobile);
-            gap: var(--platform-container-gap-mobile);
+            grid-template-columns: repeat(2, 1fr); /* ⭐ 2 คอลัมน์ */
+            grid-template-rows: auto auto auto; /* ⭐ 3 แถว */
+            gap: 8px;
         }
 
         .top-box {
-            height: var(--box-height-mobile);
+            padding: 5px;
         }
 
         .top-box img {
-            width: var(--icon-size-mobile);
-            height: var(--icon-size-mobile);
+            max-width: 35px;
+            max-height: 35px;
         }
 
         .joox-icon {
-            width: var(--joox-icon-size-mobile);
-            height: var(--joox-icon-size-mobile);
-        }
-
-        .top-box h3 {
-            font-size: 14px;
+            max-width: 45px;
+            max-height: 45px;
         }
 
         .top-box::after {
-            font-size: 11px;
-            padding: 6px 10px;
+            font-size: 9px;
+            padding: 2px 6px;
         }
     }
 
-    /* ปิด effects ถ้า config ตั้งค่าไว้ */
+    /* ปิด effects ถ้าต้องการ */
     @media (prefers-reduced-motion: reduce) {
         .top-box,
         .top-box img,
@@ -166,7 +179,7 @@
     }
 </style>
 
-<!-- ส่วนบน: 5 กล่อง -->
+<!-- ⭐ เก็บไว้เฉพาะ 1 ชุดนี้เท่านั้น -->
 <div class="top-boxes">
     <a href="https://open.spotify.com/track/6xeieYI4KgZDT9emCrN19h?si=51fc28ae3ca64d3d" 
        target="_blank"
