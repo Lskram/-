@@ -160,18 +160,21 @@ YOUTUBE_API_KEY = config('YOUTUBE_API_KEY', default='')
 
 # HTTPS and Security Headers (enable in production)
 if not DEBUG:
-    # Force HTTPS
-    SECURE_SSL_REDIRECT = True
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    # Force HTTPS (can be disabled for Cloudflare Flexible SSL)
+    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "False") == "True"
+
+    # Enable proxy SSL header support for Cloudflare
+    if os.getenv("SECURE_PROXY_SSL_HEADER", "False") == "True":
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
     # HSTS (HTTP Strict Transport Security)
     SECURE_HSTS_SECONDS = 31536000  # 1 year
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 
-    # Cookie Security
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    # Cookie Security (enabled for HTTPS)
+    SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "False") == "True"
+    CSRF_COOKIE_SECURE = os.getenv("CSRF_COOKIE_SECURE", "False") == "True"
 
     # Content Security
     SECURE_CONTENT_TYPE_NOSNIFF = True

@@ -1,6 +1,7 @@
 # ================================================
 # 🔍 SEO Configuration - Crystal Music & Media
 # ================================================
+import os
 
 # ข้อมูลหลักของเว็บไซต์
 SITE_NAME = "Crystal Music & Media (CMM)"
@@ -36,7 +37,7 @@ DEFAULT_META = {
     'author': 'Crystal Music & Media',
     'robots': 'index, follow',
     'language': 'th',
-    'revisit-after': '7 days',
+    'revisit_after': '7 days',
 }
 
 # Open Graph (Facebook, LINE, Instagram, etc.)
@@ -51,7 +52,16 @@ DEFAULT_OG = {
 }
 
 # Facebook App ID (optional - สำหรับ Facebook Insights)
-FACEBOOK_APP_ID = ''  # ใส่ Facebook App ID ถ้ามี
+FACEBOOK_APP_ID = os.getenv('FACEBOOK_APP_ID', '')
+
+# Google Analytics 4
+GOOGLE_ANALYTICS_ID = os.getenv('GOOGLE_ANALYTICS_ID', '')
+
+# Google Search Console Verification
+GOOGLE_SITE_VERIFICATION = os.getenv('GOOGLE_SITE_VERIFICATION', '')
+
+# Facebook Domain Verification
+FACEBOOK_DOMAIN_VERIFICATION = os.getenv('FACEBOOK_DOMAIN_VERIFICATION', '')
 
 # Instagram specific (Instagram จะใช้ Open Graph tags เหมือน Facebook)
 # แต่สามารถเพิ่ม profile links ใน Organization schema

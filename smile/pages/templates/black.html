@@ -13,18 +13,24 @@
     <meta name="author" content="{{ SEO_META.author|default:'Crystal Music & Media' }}">
     <meta name="robots" content="{{ SEO_META.robots|default:'index, follow' }}">
     <meta name="language" content="{{ SEO_META.language|default:'th' }}">
-    <meta name="revisit-after" content="{{ SEO_META.revisit-after|default:'7 days' }}">
+    <meta name="revisit-after" content="{{ SEO_META.revisit_after|default:'7 days' }}">
     <link rel="canonical" href="{{ SEO_OG.url|default:SITE_URL }}">
+
+    <!-- Google Search Console Verification -->
+    {% if GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">{% endif %}
+
+    <!-- Facebook Domain Verification -->
+    {% if FACEBOOK_DOMAIN_VERIFICATION %}<meta name="facebook-domain-verification" content="{{ FACEBOOK_DOMAIN_VERIFICATION }}">{% endif %}
 
     <!-- 📱 Open Graph / Facebook / LINE / Instagram -->
     <meta property="og:type" content="{{ SEO_OG.type|default:'website' }}">
     <meta property="og:url" content="{{ SEO_OG.url|default:SITE_URL }}">
     <meta property="og:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
     <meta property="og:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย' }}">
-    <meta property="og:image" content="{{ SEO_OG.image|default:SITE_URL }}/static/images/cmm-og-image.png">
-    <meta property="og:image:width" content="{{ SEO_OG.image:width|default:'1200' }}">
-    <meta property="og:image:height" content="{{ SEO_OG.image:height|default:'630' }}">
-    <meta property="og:image:alt" content="{{ SEO_OG.image:alt|default:'Crystal Music & Media - ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta property="og:image" content="{% if SEO_OG.image %}{{ SEO_OG.image }}{% else %}{{ SITE_URL }}/static/images/cmm-og-image.png{% endif %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Crystal Music & Media - ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ">
     <meta property="og:site_name" content="{{ SEO_OG.site_name|default:'Crystal Music & Media' }}">
     <meta property="og:locale" content="{{ SEO_OG.locale|default:'th_TH' }}">
     {% if FACEBOOK_APP_ID %}<meta property="fb:app_id" content="{{ FACEBOOK_APP_ID }}">{% endif %}
@@ -35,12 +41,23 @@
     <meta name="twitter:creator" content="{{ SEO_TWITTER.creator|default:'@CMMOfficial' }}">
     <meta name="twitter:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
     <meta name="twitter:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ' }}">
-    <meta name="twitter:image" content="{{ SEO_OG.image|default:SITE_URL }}/static/images/cmm-og-image.png">
+    <meta name="twitter:image" content="{% if SEO_OG.image %}{{ SEO_OG.image }}{% else %}{{ SITE_URL }}/static/images/cmm-og-image.png{% endif %}">
 
     <!-- 🌐 JSON-LD Structured Data -->
     {% if SEO_SCHEMAS_JSON %}
     <script type="application/ld+json">
     {{ SEO_SCHEMAS_JSON|safe }}
+    </script>
+    {% endif %}
+
+    <!-- 📊 Google Analytics 4 -->
+    {% if GOOGLE_ANALYTICS_ID %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GOOGLE_ANALYTICS_ID }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ GOOGLE_ANALYTICS_ID }}');
     </script>
     {% endif %}
 
