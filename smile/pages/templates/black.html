@@ -6,9 +6,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    
+
     <!-- 🎨 โหลดไฟล์ CSS สำหรับปรับค่า Layout -->
     <link rel="stylesheet" href="{% static 'pages/css/layout-config.css' %}">
+
+    <!-- 🎯 โหลดไฟล์ CSS สำหรับปรับการจัดวางเนื้อหา -->
+    <link rel="stylesheet" href="{% static 'pages/css/content-alignment.css' %}">
+
+    <!-- ⭐ โหลดไฟล์ CSS สำหรับ Config ของ Components -->
+    <!-- กล่องซ้าย -->
+    <link rel="stylesheet" href="{% static 'pages/css/left-top-config.css' %}">
+    <link rel="stylesheet" href="{% static 'pages/css/left-mid-config.css' %}"> <!-- ⭐ เพิ่ม -->
+    <link rel="stylesheet" href="{% static 'pages/css/left-low-config.css' %}">
+
+    <!-- กล่องกลาง -->
+    <link rel="stylesheet" href="{% static 'pages/css/middle-top-config.css' %}">
+    <link rel="stylesheet" href="{% static 'pages/css/middle-config.css' %}">
+    <link rel="stylesheet" href="{% static 'pages/css/mid-low-config.css' %}">
+
+    <!-- กล่องขวา -->
+    <link rel="stylesheet" href="{% static 'pages/css/right-top-config.css' %}"> <!-- ⭐ เพิ่ม -->
+    <link rel="stylesheet" href="{% static 'pages/css/right-mid-config.css' %}"> <!-- ⭐ เพิ่ม -->
+    <link rel="stylesheet" href="{% static 'pages/css/right-low-config.css' %}"> <!-- ⭐ เพิ่ม -->
 
     <style>
         * {
@@ -17,7 +36,8 @@
             box-sizing: border-box;
         }
 
-        html, body {
+        html,
+        body {
             height: 100vh;
             width: 100vw;
             overflow: hidden;
@@ -53,207 +73,6 @@
             height: 100%;
             background: rgba(0, 0, 0, 0.3);
             z-index: -1;
-        }
-
-        /* 📦 กล่องหลัก 3 คอลัมน์ - เต็มจอ ไม่มี gap */
-        .container {
-            display: grid;
-            grid-template-columns: var(--left-width) var(--center-width) var(--right-width);
-            gap: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* 🟦 กล่องซ้าย - แบ่งเป็น 3 ส่วนแนวตั้ง */
-        .left {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            height: 100%;
-            overflow: hidden;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.15) 0%,
-                rgba(255, 255, 255, 0.08) 100%
-            );
-            backdrop-filter: blur(20px);
-        }
-
-        /* 3 ส่วนของกล่องซ้าย */
-        .left-section {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            overflow: hidden;
-        }
-
-        .left-section:last-child {
-            border-bottom: none;
-        }
-
-        /* ส่วนบน - พอดีกับเนื้อหา */
-        .left-section.top {
-            flex: 0 0 var(--left-top-height);
-            height: var(--left-top-height);
-        }
-
-        /* ส่วนกลาง - มี scroll */
-        .left-section.mid {
-            flex: 0 0 var(--left-mid-height);
-            height: var(--left-mid-height);
-            overflow-y: auto;
-            overflow-x: hidden;
-        }
-
-        /* ส่วนล่าง - พอดีกับเนื้อหา */
-        .left-section.low {
-            flex: 0 0 var(--left-low-height);
-            height: var(--left-low-height);
-        }
-
-        /* 🟩 กล่องกลาง - แบ่งเป็น 3 ส่วน */
-        .center {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            height: 100%;
-            overflow: hidden;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.1) 0%,
-                rgba(255, 255, 255, 0.05) 100%
-            );
-            backdrop-filter: blur(20px);
-        }
-
-        /* ส่วนบน - ขนาดตามเนื้อหา */
-        .center-section.top {
-            flex: 0 0 var(--center-top-height);
-            height: var(--center-top-height);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-        }
-
-        /* ส่วนกลาง - ใหญ่ที่สุด ขยายเต็มพื้นที่ */
-        .center-section.main {
-            flex: 0 0 var(--center-main-height);
-            height: var(--center-main-height);
-            min-height: 0;
-            overflow: hidden;
-            padding: 20px;
-        }
-
-        /* ส่วนล่าง - ขนาดตามเนื้อหา */
-        .center-section.bottom {
-            flex: 0 0 var(--center-bottom-height);
-            height: var(--center-bottom-height);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-        }
-
-        /* 🟨 กล่องขวา - แบ่งเป็น 3 ส่วนแนวตั้ง */
-        .right {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            height: 100%;
-            overflow: hidden;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.15) 0%,
-                rgba(255, 255, 255, 0.08) 100%
-            );
-            backdrop-filter: blur(20px);
-        }
-
-        /* 3 ส่วนของกล่องขวา */
-        .right-section {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            overflow: hidden;
-        }
-
-        .right-section:last-child {
-            border-bottom: none;
-        }
-
-        /* ส่วนบน - พอดีกับเนื้อหา */
-        .right-section.top {
-            flex: 0 0 var(--right-top-height);
-            height: var(--right-top-height);
-        }
-
-        /* ส่วนกลาง - มี scroll */
-        .right-section.mid {
-            flex: 0 0 var(--right-mid-height);
-            height: var(--right-mid-height);
-            overflow-y: auto;
-            overflow-x: hidden;
-        }
-
-        /* ส่วนล่าง - พอดีกับเนื้อหา */
-        .right-section.low {
-            flex: 0 0 var(--right-low-height);
-            height: var(--right-low-height);
-        }
-
-        /* Scrollbar styling */
-        .left-section.mid::-webkit-scrollbar,
-        .right-section.mid::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .left-section.mid::-webkit-scrollbar-track,
-        .right-section.mid::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
-
-        .left-section.mid::-webkit-scrollbar-thumb,
-        .right-section.mid::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-        }
-
-        .left-section.mid::-webkit-scrollbar-thumb:hover,
-        .right-section.mid::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        /* 📱 Responsive สำหรับหน้าจอมือถือ */
-        @media (max-width: 1024px) {
-            body {
-                height: auto;
-                overflow-y: auto;
-            }
-
-            .container {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto auto auto;
-                height: auto;
-                min-height: 100vh;
-                overflow: visible;
-            }
-
-            .left, .center, .right {
-                min-height: 300px;
-            }
-
-            .left-section.mid,
-            .right-section.mid {
-                max-height: 400px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .left-section, .right-section,
-            .center-section.top, .center-section.main, .center-section.bottom {
-                padding: 15px;
-            }
-
-            .left, .center, .right {
-                min-height: 250px;
-            }
         }
     </style>
 </head>
@@ -333,18 +152,25 @@
     <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
-        const audio = document.getElementById('bgMusic');
-        const youtubeIframe = document.getElementById('youtubeVideo');
-        let musicWasPausedByVideo = false;
+        // ========================================
+        // Global Variables
+        // ========================================
         let player;
+        let musicWasPausedByVideo = false;
         let originalVolume = 0.5;
         let volumeResumeTimeout;
+
+        const audio = document.getElementById('bgMusic');
+        const youtubeIframe = document.getElementById('youtubeVideo');
 
         audio.volume = 0.5;
         originalVolume = 0.5;
 
+        // ========================================
+        // YouTube API Ready - สร้าง Player
+        // ========================================
         function onYouTubeIframeAPIReady() {
-            console.log('YouTube IFrame API is ready, creating player...');
+            console.log('✅ YouTube IFrame API is ready, creating player...');
             player = new YT.Player('youtubeVideo', {
                 height: '100%',
                 width: '100%',
@@ -365,69 +191,136 @@
             });
         }
 
+        // ========================================
+        // Player Ready - Setup Event Listeners
+        // ========================================
         function onPlayerReady(event) {
-            console.log('YouTube Player is ready');
+            console.log('✅ YouTube Player is ready');
             setupVideoCardListeners();
         }
 
+        // ========================================
+        // Setup Video Card Click Listeners (with Debug)
+        // ========================================
         function setupVideoCardListeners() {
             const videoCards = document.querySelectorAll('.video-card');
-            console.log('Setting up video card listeners, found:', videoCards.length, 'cards');
+            console.log('🔍 Setting up video card listeners, found:', videoCards.length, 'cards');
 
-            videoCards.forEach(card => {
+            // แสดง URL ทั้งหมดที่พบ
+            videoCards.forEach((card, index) => {
+                const url = card.getAttribute('data-video-url');
+                console.log(`  Card ${index + 1}: ${url}`);
+            });
+
+            if (videoCards.length === 0) {
+                console.error('❌ ไม่พบ .video-card เลย! ตรวจสอบว่า right_Box.html โหลดแล้วหรือยัง');
+
+                // ลอง setup อีกครั้งหลัง 2 วินาที
+                setTimeout(() => {
+                    console.log('🔄 พยายาม setup video cards อีกครั้ง...');
+                    setupVideoCardListeners();
+                }, 2000);
+                return;
+            }
+
+            videoCards.forEach((card, index) => {
                 card.style.cursor = 'pointer';
-                card.addEventListener('click', function(e) {
+
+                card.addEventListener('click', function (e) {
                     e.preventDefault();
                     e.stopPropagation();
 
-                    const videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl;
-                    console.log('Video URL clicked:', videoUrl);
+                    console.log('='.repeat(50));
+                    console.log('🎬 คลิกการ์ดที่:', index + 1);
+                    console.log('📋 Title:', this.getAttribute('data-title'));
 
-                    if (videoUrl) {
-                        const videoId = getYouTubeVideoId(videoUrl);
-                        console.log('Extracted video ID:', videoId);
+                    // ลองดึง URL ก่อน
+                    let videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl || '';
+                    console.log('📎 Video URL:', videoUrl);
 
-                        if (videoId && player && player.loadVideoById) {
+                    // ถ้าไม่มี URL ลองดึง Video ID โดยตรง
+                    let videoId = null;
+
+                    if (videoUrl && videoUrl.trim() !== '') {
+                        videoId = getYouTubeVideoId(videoUrl);
+                        console.log('📹 Video ID (from URL):', videoId);
+                    } else {
+                        // ลอง fallback ไปที่ data-video-id
+                        videoId = this.getAttribute('data-video-id') || this.dataset.videoId || '';
+                        console.log('📹 Video ID (direct):', videoId);
+                    }
+
+                    if (!videoId || videoId.trim() === '') {
+                        console.error('❌ ไม่พบ Video ID');
+                        console.error('   URL:', videoUrl);
+                        console.error('   Video ID:', videoId);
+                        alert('❌ ไม่พบ Video ID\n\nURL: ' + videoUrl + '\nVideo ID: ' + videoId);
+                        return;
+                    }
+
+                    console.log('🎮 Player:', player);
+                    console.log('🔧 Player.loadVideoById:', player ? player.loadVideoById : 'undefined');
+
+                    if (player && player.loadVideoById) {
+                        console.log('✅ กำลังโหลดวิดีโอ:', videoId);
+
+                        try {
                             player.loadVideoById({
                                 videoId: videoId,
                                 startSeconds: 0
                             });
-                            console.log('Loaded video ID:', videoId);
+                            console.log('✅ โหลดวิดีโอสำเร็จ!');
 
+                            // เอฟเฟกต์ scale การ์ด
                             this.style.transform = 'scale(0.95)';
                             this.style.transition = 'transform 0.2s';
                             setTimeout(() => {
                                 this.style.transform = '';
                             }, 200);
 
+                            // Scroll ไปที่ YouTube Player
                             const centerElement = document.querySelector('.center');
                             if (centerElement) {
+                                console.log('📜 Scrolling to center...');
                                 centerElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            } else {
+                                console.warn('⚠️ ไม่พบ .center element');
                             }
-                        } else {
-                            console.error('Could not load video. Player:', player, 'Video ID:', videoId);
+                        } catch (error) {
+                            console.error('❌ Error loading video:', error);
+                            alert('❌ เกิดข้อผิดพลาด: ' + error.message);
                         }
                     } else {
-                        console.error('No video URL found on card');
+                        console.error('❌ YouTube Player ยังไม่พร้อม');
+                        console.error('   Player:', player);
+                        console.error('   loadVideoById:', player ? player.loadVideoById : 'undefined');
+                        alert('❌ YouTube Player ยังไม่พร้อม กรุณารอสักครู่...');
                     }
+
+                    console.log('='.repeat(50));
                 });
             });
+
+            console.log('✅ Setup video card listeners เสร็จสิ้น');
         }
 
+        // ========================================
+        // Player State Change - ควบคุมเพลงพื้นหลัง
+        // ========================================
         function onPlayerStateChange(event) {
             const muteBtn = document.getElementById('muteBtn');
             const volumeSlider = document.getElementById('volumeSlider');
             const volumeLevel = document.getElementById('volumeLevel');
 
             if (event.data === YT.PlayerState.ENDED) {
-                console.log('Video ended, stopping at first frame');
+                console.log('⏹️ Video ended, stopping at first frame');
                 player.seekTo(0);
                 player.pauseVideo();
 
-                console.log('Waiting 30 seconds before resuming background music...');
+                console.log('⏳ Waiting 30 seconds before resuming background music...');
                 clearTimeout(volumeResumeTimeout);
                 volumeResumeTimeout = setTimeout(() => {
-                    console.log('Resuming background music after 30 seconds');
+                    console.log('🎵 Resuming background music after 30 seconds');
                     audio.volume = originalVolume;
                     if (volumeSlider) volumeSlider.value = originalVolume * 100;
                     if (volumeLevel) volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
@@ -446,7 +339,7 @@
                 }, 30000);
             }
             else if (event.data === YT.PlayerState.PLAYING) {
-                console.log('Video is playing, setting background music volume to 0');
+                console.log('▶️ Video is playing, setting background music volume to 0');
 
                 clearTimeout(volumeResumeTimeout);
 
@@ -461,11 +354,11 @@
                 musicWasPausedByVideo = true;
             }
             else if (event.data === YT.PlayerState.PAUSED) {
-                console.log('Video paused, waiting 30 seconds before resuming background music...');
+                console.log('⏸️ Video paused, waiting 30 seconds before resuming background music...');
 
                 clearTimeout(volumeResumeTimeout);
                 volumeResumeTimeout = setTimeout(() => {
-                    console.log('Resuming background music after 30 seconds of pause');
+                    console.log('🎵 Resuming background music after 30 seconds of pause');
                     audio.volume = originalVolume;
                     if (volumeSlider) volumeSlider.value = originalVolume * 100;
                     if (volumeLevel) volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
@@ -485,7 +378,12 @@
             }
         }
 
+        // ========================================
+        // Extract YouTube Video ID from URL
+        // ========================================
         function getYouTubeVideoId(url) {
+            console.log('🔍 กำลังแยก Video ID จาก:', url);
+
             const patterns = [
                 /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\?\/]+)/,
                 /^([a-zA-Z0-9_-]{11})$/
@@ -494,24 +392,35 @@
             for (let pattern of patterns) {
                 const match = url.match(pattern);
                 if (match && match[1]) {
+                    console.log('✅ พบ Video ID:', match[1]);
                     return match[1];
                 }
             }
+
+            console.error('❌ ไม่พบ Video ID ใน URL:', url);
             return null;
         }
 
+        // ========================================
+        // Auto-play Background Music
+        // ========================================
         document.addEventListener('click', function () {
             if (audio.paused && !musicWasPausedByVideo) {
                 audio.play().catch(e => console.log('Auto-play prevented:', e));
             }
         }, { once: true });
 
+        // ========================================
+        // Window Load Event
+        // ========================================
         window.addEventListener('load', function () {
+            console.log('🌐 หน้าเว็บโหลดเสร็จแล้ว');
+
             audio.play().catch(e => {
                 console.log('Auto-play prevented. Click anywhere to start music.');
             });
 
-            setTimeout(function() {
+            setTimeout(function () {
                 if (typeof YT !== 'undefined' && YT.Player && !player) {
                     console.log('⚠️ YouTube API already loaded, initializing player manually...');
                     onYouTubeIframeAPIReady();
@@ -525,6 +434,9 @@
             loadYouTubeComments('cIJQrqAHpZI');
         });
 
+        // ========================================
+        // Load YouTube Comments
+        // ========================================
         async function loadYouTubeComments(videoId) {
             const commentsList = document.querySelector('.comments-list');
             const commentsCount = document.querySelector('.comments-count');

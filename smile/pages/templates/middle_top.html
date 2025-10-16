@@ -2,53 +2,61 @@
     /* 📦 กล่อง 5 กล่องด้านบน */
     .top-boxes {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 15px;
-        width: 70%;
-        height: 15%;
+        grid-template-columns: var(--platform-grid-columns);
+        gap: var(--platform-container-gap);
+        width: var(--platform-container-width);
+        height: var(--platform-container-height);
         margin: 0 auto;
-        align-items: center;
-        justify-items: center;
+        align-items: var(--platform-container-align);
+        justify-items: var(--platform-container-justify);
     }
 
     .top-box {
-        background: transparent;
-        border: none;
-        border-radius: 15px;
-        padding: 15px;
+        background: var(--box-bg-color);
+        border: var(--box-border-width) solid transparent;
+        border-radius: var(--box-border-radius);
+        padding: var(--box-padding);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 5px;
-        transition: all 0.3s;
-        width: 100%;
-        height: 85%;
+        gap: var(--box-gap);
+        transition: all var(--box-transition-speed);
+        width: var(--box-width);
+        height: var(--box-height);
         text-decoration: none;
         color: white;
         position: relative;
+        overflow: visible;
     }
 
     .top-box:hover {
-        transform: translateY(-5px) scale(1.05);
+        transform: translateY(var(--box-translateY-hover)) scale(var(--box-scale-hover));
+        background: var(--box-bg-color-hover);
+    }
+
+    /* Focus state สำหรับ accessibility */
+    .top-box:focus {
+        outline: var(--focus-outline-width) solid var(--focus-outline-color);
+        outline-offset: var(--focus-outline-offset);
     }
 
     /* Tooltip กล่องข้อความ */
     .top-box::after {
         content: attr(data-tooltip);
         position: absolute;
-        bottom: -35px;
+        bottom: calc(-35px - var(--focus-outline-offset));
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.9);
-        color: white;
-        padding: 8px 12px;
-        border-radius: 8px;
+        background: var(--tooltip-bg-color);
+        color: var(--tooltip-text-color);
+        padding: var(--tooltip-padding);
+        border-radius: var(--tooltip-border-radius);
         font-size: 12px;
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.3s;
+        transition: opacity var(--tooltip-transition-speed);
         z-index: 10;
     }
 
@@ -56,79 +64,140 @@
         opacity: 1;
     }
 
+    /* ไอคอน/โลโก้ */
     .top-box img {
-        width: 50px;
-        height: 50px;
+        width: var(--icon-size);
+        height: var(--icon-size);
         object-fit: contain;
-        filter: brightness(0) invert(1) opacity(0.9) drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-        transition: all 0.3s;
+        filter: var(--icon-filter);
+        transition: all var(--icon-transition-speed);
+        image-rendering: var(--icon-rendering-quality);
     }
 
     .top-box:hover img {
-        filter: brightness(0) invert(1) opacity(1) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
-        transform: scale(1.15);
+        filter: var(--icon-filter-hover);
+        transform: scale(var(--icon-scale-hover));
+    }
+
+    /* เอฟเฟกต์แสงเรือง */
+    .top-box:hover img {
+        filter: var(--icon-filter-hover) 
+                drop-shadow(0 0 15px var(--icon-glow-color-hover)) 
+                drop-shadow(0 0 25px var(--icon-glow-color-strong));
     }
 
     /* สไตล์พิเศษสำหรับ Joox SVG */
     .joox-icon {
-        width: 75px;
-        height: 75px;
-        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-        transition: all 0.3s;
+        width: var(--joox-icon-size);
+        height: var(--joox-icon-size);
+        filter: drop-shadow(0 0 8px var(--icon-glow-color));
+        transition: all var(--icon-transition-speed);
     }
 
     .top-box:hover .joox-icon {
-        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
-        transform: scale(1.15);
+        filter: drop-shadow(0 0 15px var(--icon-glow-color-hover)) 
+                drop-shadow(0 0 25px var(--icon-glow-color-strong));
+        transform: scale(var(--icon-scale-hover));
     }
 
     /* 📱 Responsive */
     @media (max-width: 1024px) {
         .top-boxes {
-            grid-template-columns: repeat(2, 1fr);
-            width: 100%;
+            grid-template-columns: var(--platform-grid-columns-tablet);
+            width: var(--platform-container-width-tablet);
             height: auto;
-            gap: 10px;
+            gap: var(--platform-container-gap-tablet);
         }
 
         .top-box {
-            height: 80px;
+            height: var(--box-height-tablet);
             width: 100%;
+        }
+
+        .top-box img {
+            width: var(--icon-size-tablet);
+            height: var(--icon-size-tablet);
+        }
+
+        .joox-icon {
+            width: var(--joox-icon-size-tablet);
+            height: var(--joox-icon-size-tablet);
         }
     }
 
     @media (max-width: 640px) {
         .top-boxes {
-            grid-template-columns: 1fr;
-            gap: 8px;
+            grid-template-columns: var(--platform-grid-columns-mobile);
+            gap: var(--platform-container-gap-mobile);
         }
 
         .top-box {
-            height: 70px;
+            height: var(--box-height-mobile);
+        }
+
+        .top-box img {
+            width: var(--icon-size-mobile);
+            height: var(--icon-size-mobile);
+        }
+
+        .joox-icon {
+            width: var(--joox-icon-size-mobile);
+            height: var(--joox-icon-size-mobile);
         }
 
         .top-box h3 {
             font-size: 14px;
         }
+
+        .top-box::after {
+            font-size: 11px;
+            padding: 6px 10px;
+        }
+    }
+
+    /* ปิด effects ถ้า config ตั้งค่าไว้ */
+    @media (prefers-reduced-motion: reduce) {
+        .top-box,
+        .top-box img,
+        .joox-icon {
+            transition: none;
+            animation: none;
+        }
     }
 </style>
 
-<!-- ส่วนบน: 4 กล่อง -->
+<!-- ส่วนบน: 5 กล่อง -->
 <div class="top-boxes">
-    <a href="https://open.spotify.com/track/6xeieYI4KgZDT9emCrN19h?si=51fc28ae3ca64d3d" target="_blank"
-        class="top-box" data-tooltip="Spotify">
+    <a href="https://open.spotify.com/track/6xeieYI4KgZDT9emCrN19h?si=51fc28ae3ca64d3d" 
+       target="_blank"
+       class="top-box" 
+       data-tooltip="Spotify"
+       aria-label="ฟังบน Spotify">
         <img src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify">
     </a>
-    <a href="https://music.apple.com/th/song/thailand-dan-smile-feat-brownzer/1831206346" target="_blank"
-        class="top-box" data-tooltip="Apple Music">
+    
+    <a href="https://music.apple.com/th/song/thailand-dan-smile-feat-brownzer/1831206346" 
+       target="_blank"
+       class="top-box" 
+       data-tooltip="Apple Music"
+       aria-label="ฟังบน Apple Music">
         <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="Apple Music">
     </a>
-    <a href="https://tidal.com/track/452247935/u" target="_blank" class="top-box" data-tooltip="Tidal">
+    
+    <a href="https://tidal.com/track/452247935/u" 
+       target="_blank" 
+       class="top-box" 
+       data-tooltip="Tidal"
+       aria-label="ฟังบน Tidal">
         <img src="https://cdn.simpleicons.org/tidal/000000" alt="Tidal">
     </a>
-    <a href="https://www.joox.com/th/single/7ThmtErZRRwtvLth_+AOxg==" target="_blank" class="top-box"
-        data-tooltip="Joox">
-        <svg class="joox-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    
+    <a href="https://www.joox.com/th/single/7ThmtErZRRwtvLth_+AOxg==" 
+       target="_blank" 
+       class="top-box"
+       data-tooltip="Joox"
+       aria-label="ฟังบน Joox">
+        <svg class="joox-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path
                 d="M 35 15 L 55 15 L 55 60 Q 55 80 35 80 Q 15 80 15 60 L 25 60 Q 25 70 35 70 Q 45 70 45 60 L 45 25 L 35 25 Z"
                 fill="white" opacity="0.9" />
@@ -136,7 +205,12 @@
             <rect x="65" y="30" width="4" height="15" fill="white" opacity="0.4" rx="2" />
         </svg>
     </a>
-    <a href="https://youtu.be/3ThyF7iBM84" target="_blank" class="top-box" data-tooltip="YouTube Music">
+    
+    <a href="https://youtu.be/3ThyF7iBM84" 
+       target="_blank" 
+       class="top-box" 
+       data-tooltip="YouTube Music"
+       aria-label="ฟังบน YouTube Music">
         <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="YouTube Music">
     </a>
 </div>

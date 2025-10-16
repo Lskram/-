@@ -4,6 +4,7 @@
  * ========================================
  * ไฟล์นี้ใช้สำหรับปรับค่าขนาดของ Layout
  * เพียงแก้ไขตัวเลข % ตามต้องการ
+ * Version: 2.0
  * ========================================
  */
 
@@ -16,7 +17,6 @@
     --right-width: 20%;         /* กล่องขวา */
 
     /* หมายเหตุ: ผลรวมควรเป็น 100% */
-    /* ตัวอย่าง: 25% + 50% + 25% = 100% ✅ */
 
 
     /* ========================================
@@ -27,18 +27,16 @@
     --left-low-height: 10%;     /* left_low.html - ส่วนล่าง (ควบคุมเสียง) */
     
     /* หมายเหตุ: ผลรวมควรเป็น 100% */
-    /* ตัวอย่าง: 30% + 60% + 10% = 100% ✅ */
 
 
     /* ========================================
      * 📐 กำหนดขนาดกล่องกลาง (แนวตั้ง)
      * ======================================== */
-    --center-top-height: 20%;    /* middle_top.html - ส่วนบน */
-    --center-main-height: 70%;   /* middle.html - ส่วนกลาง (YouTube) ⭐ หลัก */
-    --center-bottom-height: 10%; /* mid-low.html - ส่วนล่าง */
+    --center-top-height: 15%;    /* middle_top.html - ส่วนบน */
+    --center-main-height: 65%;   /* middle.html - ส่วนกลาง (YouTube) */
+    --center-bottom-height: 20%; /* mid-low.html - ส่วนล่าง */
     
     /* หมายเหตุ: ผลรวมควรเป็น 100% */
-    /* ตัวอย่าง: 20% + 50% + 30% = 100% ✅ */
 
 
     /* ========================================
@@ -49,7 +47,20 @@
     --right-low-height: 15%;     /* right_Box-low.html - ส่วนล่าง */
     
     /* หมายเหตุ: ผลรวมควรเป็น 100% */
-    /* ตัวอย่าง: 15% + 70% + 15% = 100% ✅ */
+
+
+    /* ========================================
+     * 🎨 Border & Spacing
+     * ======================================== */
+    --section-border-color: rgba(255, 255, 255, 0.1);
+    --section-padding: 20px;
+
+
+    /* ========================================
+     * 📱 Responsive Breakpoints
+     * ======================================== */
+    --tablet-breakpoint: 1024px;
+    --mobile-breakpoint: 640px;
 }
 
 
@@ -84,8 +95,8 @@
 }
 
 .left-section {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    border-bottom: 1px solid var(--section-border-color);
+    padding: var(--section-padding);
     overflow: hidden;
 }
 
@@ -131,8 +142,8 @@
 .center-section.top {
     flex: 0 0 var(--center-top-height);
     height: var(--center-top-height);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    border-bottom: 1px solid var(--section-border-color);
+    padding: var(--section-padding);
 }
 
 .center-section.main {
@@ -140,14 +151,18 @@
     height: var(--center-main-height);
     min-height: 0;
     overflow: hidden;
-    padding: 20px;
+    padding: var(--section-padding);
 }
 
 .center-section.bottom {
     flex: 0 0 var(--center-bottom-height);
     height: var(--center-bottom-height);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    border-top: 1px solid var(--section-border-color);
+    padding: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
@@ -169,8 +184,8 @@
 }
 
 .right-section {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 20px;
+    border-bottom: 1px solid var(--section-border-color);
+    padding: var(--section-padding);
     overflow: hidden;
 }
 
@@ -254,31 +269,3 @@
         min-height: 250px;
     }
 }
-
-
-/* ========================================
- * 🎨 ตัวอย่างการปรับแต่ง
- * ========================================
- * 
- * ตัวอย่าง 1: ให้ YouTube ใหญ่ขึ้น
- * --center-top-height: 10%;
- * --center-main-height: 80%;
- * --center-bottom-height: 10%;
- * 
- * ตัวอย่าง 2: ให้กล่องกลางกว้างขึ้น
- * --left-width: 20%;
- * --center-width: 60%;
- * --right-width: 20%;
- * 
- * ตัวอย่าง 3: ให้คอมเมนท์สูงขึ้น
- * --left-top-height: 20%;
- * --left-mid-height: 70%;
- * --left-low-height: 10%;
- * 
- * ตัวอย่าง 4: ซ่อนส่วนล่างของกล่องซ้าย
- * --left-top-height: 40%;
- * --left-mid-height: 60%;
- * --left-low-height: 0%;
- * 
- * ========================================
- */
