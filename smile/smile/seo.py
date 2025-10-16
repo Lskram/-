@@ -1,7 +1,7 @@
 # ================================================
 # 🔍 SEO Configuration - Crystal Music & Media
 # ================================================
-import os
+from decouple import config
 
 # ข้อมูลหลักของเว็บไซต์
 SITE_NAME = "Crystal Music & Media (CMM)"
@@ -17,22 +17,41 @@ DEFAULT_META = {
         '| ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย | ที่ปรึกษาธุรกิจออนไลน์ | Digital Marketing'
     ),
     'keywords': ', '.join([
-        'CMM', 'Crystal Music and Media', 'ค่ายเพลงไทย',
-        'GIFTcyou', 'Thailand Dan Smile', 'GIFT', 'ShiOzzy',
-        'Thai Pop', 'T-Pop', 'Girl Group Thailand', 'นักร้องไทย', 'ศิลปินไทย',
-        'เพลงใหม่ไทย', 'เพลงแดนซ์ไทย', 'Dance Performance', 'Official Music Video',
-        'GIFT C Live', 'ทีมไลฟ์สดมืออาชีพ', 'Live ขายของ',
-        'Shopee Live', 'TikTok Live', 'ทีมปักตะกร้า',
+        # Brand & Company
+        'CMM', 'Crystal Music and Media', 'CrystalMusicAndMedia', 'CMM Official', 'CMMStudio', 'Crystal Bridge',
+        'ค่ายเพลงไทย', 'Music Thailand',
+
+        # Artists
+        'GIFTcyou', 'GIFT', 'Gift C You', 'Gift C You Official', 'Gift Girly Berry', 'GiftGirlyBerry',
+        'Thailand Dan Smile', 'ThailandDanSmile', 'ShiOzzy',
+        'นักร้องไทย', 'ศิลปินไทย',
+
+        # Music Genre & Style
+        'Thai Pop', 'T-Pop', 'TPop', 'Dance Performance', 'DancePerformance',
+        'Girl Group Thailand', 'GirlGroupThailand',
+        'เพลงใหม่ไทย', 'เพลงแดนซ์ไทย', 'Official Music Video', 'OfficialMusicVideo',
+        'Music Video TH', 'MusicVideoTH', 'Music Production', 'MusicProduction',
+
+        # Live Streaming Services
+        'GIFT C Live', 'GIFTCLive', 'ทีมไลฟ์สดมืออาชีพ', 'Live ขายของ', 'Liveขายของ',
+        'Shopee Live', 'ShopeeLive', 'TikTok Live', 'TikTokLive',
+        'ทีมปักตะกร้า',
+
+        # Business Services
         'ปั้นแบรนด์ออนไลน์', 'ดูแลร้านค้าออนไลน์',
         'โค้ชการตลาดออนไลน์', 'ที่ปรึกษาธุรกิจออนไลน์',
-        'Digital Marketing', 'Ecommerce Thailand',
-        'Influencer Marketing', 'MCN ไทย', 'KOL รีวิวสินค้า',
         'ร้านค้าออนไลน์มืออาชีพ', 'สร้างยอดขายออนไลน์',
         'ทำธุรกิจออนไลน์ให้ปัง',
-        'YouTube Music', 'Spotify Thailand', 'JOOX', 'Apple Music', 'Tidal',
-        'CMM Official', 'Music Video TH', 'Music Production',
-        'CMMStudio', 'Gift C You Official', 'Gift Girly Berry',
-        'Crystal Bridge'
+
+        # Marketing & MCN
+        'Digital Marketing', 'DigitalMarketing',
+        'Ecommerce Thailand', 'EcommerceThailand',
+        'Influencer Marketing', 'InfluencerMarketing',
+        'MCN ไทย', 'MCNไทย', 'KOL รีวิวสินค้า', 'KOLรีวิวสินค้า',
+
+        # Music Platforms
+        'YouTube Music', 'YouTubeMusic', 'Spotify Thailand', 'SpotifyThailand',
+        'JOOX', 'Apple Music', 'AppleMusic', 'Tidal'
     ]),
     'author': 'Crystal Music & Media',
     'robots': 'index, follow',
@@ -52,19 +71,54 @@ DEFAULT_OG = {
 }
 
 # Facebook App ID (optional - สำหรับ Facebook Insights)
-FACEBOOK_APP_ID = os.getenv('FACEBOOK_APP_ID', '')
+FACEBOOK_APP_ID = config('FACEBOOK_APP_ID', default='')
 
 # Google Analytics 4
-GOOGLE_ANALYTICS_ID = os.getenv('GOOGLE_ANALYTICS_ID', '')
+GOOGLE_ANALYTICS_ID = config('GOOGLE_ANALYTICS_ID', default='')
 
 # Google Search Console Verification
-GOOGLE_SITE_VERIFICATION = os.getenv('GOOGLE_SITE_VERIFICATION', '')
+GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
 
 # Facebook Domain Verification
-FACEBOOK_DOMAIN_VERIFICATION = os.getenv('FACEBOOK_DOMAIN_VERIFICATION', '')
+FACEBOOK_DOMAIN_VERIFICATION = config('FACEBOOK_DOMAIN_VERIFICATION', default='')
 
 # Instagram specific (Instagram จะใช้ Open Graph tags เหมือน Facebook)
 # แต่สามารถเพิ่ม profile links ใน Organization schema
+
+# Social Media Hashtags
+SOCIAL_MEDIA_HASHTAGS = [
+    # Brand & Company
+    '#CMM', '#CrystalMusicAndMedia', '#CMMOfficial', '#CMMStudio', '#CrystalBridge',
+
+    # Artists
+    '#GIFTcyou', '#GIFT', '#GiftCYouOfficial', '#GiftGirlyBerry',
+    '#ThailandDanSmile', '#ShiOzzy',
+    '#นักร้องไทย', '#ศิลปินไทย',
+
+    # Music
+    '#ThaiPop', '#TPop', '#GirlGroupThailand', '#MusicThailand',
+    '#เพลงใหม่ไทย', '#เพลงแดนซ์ไทย', '#DancePerformance', '#OfficialMusicVideo',
+    '#MusicVideoTH', '#MusicProduction',
+
+    # Live Streaming
+    '#GIFTCLive', '#ทีมไลฟ์สดมืออาชีพ', '#Liveขายของ',
+    '#ShopeeLive', '#TikTokLive', '#ทีมปักตะกร้า',
+
+    # Business Services
+    '#ปั้นแบรนด์ออนไลน์', '#ดูแลร้านค้าออนไลน์',
+    '#โค้ชการตลาดออนไลน์', '#ที่ปรึกษาธุรกิจออนไลน์',
+    '#ร้านค้าออนไลน์มืออาชีพ', '#สร้างยอดขายออนไลน์', '#ทำธุรกิจออนไลน์ให้ปัง',
+
+    # Marketing
+    '#DigitalMarketing', '#EcommerceThailand', '#InfluencerMarketing',
+    '#MCNไทย', '#KOLรีวิวสินค้า',
+
+    # Platforms
+    '#YouTubeMusic', '#SpotifyThailand', '#JOOX', '#AppleMusic', '#Tidal',
+]
+
+# Formatted hashtags for easy copy-paste
+HASHTAGS_STRING = ' '.join(SOCIAL_MEDIA_HASHTAGS)
 
 # Twitter Card
 DEFAULT_TWITTER = {
