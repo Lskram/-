@@ -1,4 +1,49 @@
-# 🎵 Thailand Dan Smile - คู่มือใช้งานระบบ
+# 📚 CMM Website - Documentation Index
+
+เอกสารประกอบสำหรับโปรเจค Crystal Music & Media Website
+
+**Last Updated:** 2025-10-16
+
+---
+
+## 📋 เอกสารทั้งหมด
+
+### 🚀 Deployment & Operations
+
+#### [DEPLOYMENT.md](DEPLOYMENT.md)
+คู่มือการ Deploy เว็บไซต์ไปยัง Production Server
+**สถานะ:** ✅ ใช้งานอยู่ (DigitalOcean + Cloudflare)
+
+---
+
+#### [SERVER_OPTIMIZATION_REPORT.md](SERVER_OPTIMIZATION_REPORT.md)
+รายงานการทำความสะอาดและเพิ่มประสิทธิภาพ Server
+**ผลลัพธ์:** Disk 58% → 40%, Free Space +8 GB
+**สถานะ:** ✅ ดำเนินการแล้ว (2025-10-16)
+
+---
+
+### 🔍 SEO & Analytics
+
+#### [SEO_GUIDE.md](SEO_GUIDE.md)
+คู่มือการตั้งค่า SEO และ Analytics
+**สถานะ:** ✅ Setup พื้นฐานเสร็จแล้ว
+
+---
+
+#### [YOUTUBE_API_SETUP.md](YOUTUBE_API_SETUP.md)
+คู่มือการตั้งค่า YouTube Data API v3
+**สถานะ:** ✅ ทำงานได้แล้ว (Real-time Comments)
+
+---
+
+### 📱 Mobile & UI/UX
+
+#### [MOBILE_BOTTOM_SHEET_RESTORE.md](MOBILE_BOTTOM_SHEET_RESTORE.md)
+คู่มือการกู้คืน Mobile Bottom Sheet UI
+**สถานะ:** ✅ Deploy แล้ว (2025-10-16)
+
+---
 
 ## 📋 ภาพรวมระบบ
 

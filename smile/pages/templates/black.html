@@ -512,66 +512,102 @@
         @media (max-width: 640px) {
             body {
                 height: auto;
+                overflow-x: hidden;
             }
 
             .container {
                 width: 100%;
-                padding: 5px;
-                gap: 10px;
+                padding: 10px;
+                gap: 15px;
             }
 
+            /* 📱 Mobile Bottom Sheet สำหรับ Comments */
             .left {
-                height: 300px;
-                padding: 15px;
+                position: fixed;
+                bottom: -450px; /* ซ่อนใต้หน้าจอ */
+                left: 0;
+                right: 0;
+                height: 500px;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 20px;
+                z-index: 1001;
+                border-radius: 25px 25px 0 0;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
             }
 
-            /* Logo responsive mobile */
+            .left.show {
+                bottom: 0; /* เลื่อนขึ้นมาแสดง */
+            }
+
+            /* ปุ่ม Handle สำหรับลาก */
+            .left::before {
+                content: '';
+                position: absolute;
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 40px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.4);
+                border-radius: 2px;
+            }
+
+            /* Logo responsive mobile - ย่อลง */
             .logo-container {
                 top: 10px;
-                left: 65px;
+                left: 15px;
             }
 
             .logo-container img {
-                height: 95px;
+                height: 60px; /* ลดจาก 95px */
             }
 
             .comments-header h3 {
-                font-size: 14px;
+                font-size: 16px;
             }
 
             .comment-item {
-                padding: 8px;
-                margin-bottom: 8px;
+                padding: 12px;
+                margin-bottom: 10px;
+                min-height: 60px; /* เพิ่ม touch target */
             }
 
             .comment-avatar {
-                width: 24px;
-                height: 24px;
-                font-size: 11px;
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
             }
 
             .comment-author {
-                font-size: 11px;
+                font-size: 13px;
             }
 
             .comment-time {
-                font-size: 10px;
-            }
-
-            .comment-text {
                 font-size: 11px;
             }
 
-            .comment-actions {
-                font-size: 10px;
-                gap: 10px;
+            .comment-text {
+                font-size: 13px;
+                line-height: 1.5;
             }
 
+            .comment-actions {
+                font-size: 11px;
+                gap: 12px;
+                margin-top: 10px;
+            }
+
+            /* ปุ่มควบคุมเพลง - ย้ายไปมุมล่างซ้าย */
             .music-controls {
-                bottom: 20px;
-                left: 20px;
+                bottom: 15px;
+                left: 15px;
                 padding: 12px 15px;
                 gap: 10px;
+                z-index: 999; /* ต่ำกว่า bottom sheet */
             }
 
             .music-controls.collapsed {
@@ -588,7 +624,85 @@
             }
 
             .mute-btn {
-                font-size: 20px;
+                font-size: 22px;
+                padding: 8px;
+            }
+
+            /* เพิ่ม padding bottom ให้ content หลัก */
+            .center {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* 💬 ปุ่มเปิด/ปิด Comments สำหรับ Mobile */
+        .comments-toggle-btn {
+            display: none; /* ซ่อนบน desktop */
+        }
+
+        @media (max-width: 640px) {
+            .comments-toggle-btn {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                position: fixed;
+                bottom: 80px;
+                right: 15px;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.15) 100%);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                padding: 14px 20px;
+                border-radius: 30px;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 700;
+                color: white;
+                transition: all 0.3s ease;
+                user-select: none;
+            }
+
+            .comments-toggle-btn:active {
+                transform: scale(0.95);
+            }
+
+            .comments-toggle-btn:hover {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.25) 100%);
+                border-color: rgba(255, 255, 255, 0.6);
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            }
+
+            .comments-badge {
+                background: rgba(255, 50, 100, 0.9);
+                color: white;
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: 12px;
+                min-width: 22px;
+                text-align: center;
+            }
+        }
+
+        /* Overlay สำหรับปิด Bottom Sheet เมื่อคลิกข้างนอก */
+        .comments-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 640px) {
+            .comments-overlay.show {
+                display: block;
+                opacity: 1;
             }
         }
 
@@ -1235,6 +1349,13 @@
 
     </div>
 
+    <!-- 💬 Mobile: ปุ่มเปิด/ปิด Comments และ Overlay -->
+    <button class="comments-toggle-btn" onclick="toggleComments()">
+        💬 ความคิดเห็น
+        <span class="comments-badge" id="commentsBadge">43</span>
+    </button>
+    <div class="comments-overlay" onclick="closeComments()"></div>
+
     <!-- Load YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
 
@@ -1578,6 +1699,69 @@
                 `;
             }
         }
+
+        // 💬 Bottom Sheet Functions for Mobile Comments
+        function toggleComments() {
+            const commentsBox = document.querySelector('.left');
+            const overlay = document.querySelector('.comments-overlay');
+
+            commentsBox.classList.toggle('show');
+            overlay.classList.toggle('show');
+
+            // ป้องกันการ scroll ของ body เมื่อเปิด bottom sheet
+            if (commentsBox.classList.contains('show')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeComments() {
+            const commentsBox = document.querySelector('.left');
+            const overlay = document.querySelector('.comments-overlay');
+
+            commentsBox.classList.remove('show');
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // 📱 Swipe Down to Close (Mobile Touch Gesture)
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        if (window.innerWidth <= 640) {
+            const commentsBox = document.querySelector('.left');
+
+            commentsBox.addEventListener('touchstart', function(e) {
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            commentsBox.addEventListener('touchend', function(e) {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const swipeDistance = touchEndY - touchStartY;
+
+                // ถ้าปัดลง (swipe down) มากกว่า 100px ให้ปิด bottom sheet
+                if (swipeDistance > 100) {
+                    closeComments();
+                }
+            }
+        }
+
+        // อัปเดตจำนวน comments badge เมื่อโหลดเสร็จ
+        window.addEventListener('load', function() {
+            const commentsCount = document.querySelector('.comments-count');
+            const commentsBadge = document.getElementById('commentsBadge');
+
+            if (commentsCount && commentsBadge) {
+                // ดึงตัวเลขจาก commentsCount (เช่น "(43)" -> "43")
+                const count = commentsCount.textContent.replace(/[()]/g, '').trim();
+                commentsBadge.textContent = count;
+            }
+        });
     </script>
 
 </body>
