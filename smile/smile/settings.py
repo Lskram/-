@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',  # Required for sitemap
+    'django.contrib.sitemaps',  # Sitemap framework
     'pages',
     'videos',
 ]
@@ -153,6 +155,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Enable YouTube Data API v3 in your Google Cloud project
 # ✅ API Key is now loaded from environment variable (.env file)
 YOUTUBE_API_KEY = config('YOUTUBE_API_KEY', default='')
+
+# Site ID for django.contrib.sites (required for sitemaps)
+SITE_ID = 1
 
 # ================================================
 # 🔒 SECURITY SETTINGS FOR PRODUCTION
