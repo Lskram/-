@@ -1,0 +1,232 @@
+{% load static %}
+
+<style>
+    .left-low {
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.08) 100%
+        );
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    /* 🎵 ปุ่มควบคุมเสียงเพลง */
+    .music-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 15px 20px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        transition: all 0.5s ease;
+        max-width: 300px;
+        overflow: hidden;
+        opacity: 1;
+        width: 100%;
+    }
+
+    .music-controls.collapsed {
+        max-width: 60px;
+        padding: 15px;
+        opacity: 0.2;
+        background: rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .music-controls.collapsed .volume-slider,
+    .music-controls.collapsed .volume-level {
+        opacity: 0;
+        width: 0;
+        pointer-events: none;
+    }
+
+    .music-controls:hover {
+        background: rgba(0, 0, 0, 0.85);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        opacity: 1 !important;
+        max-width: 300px !important;
+    }
+
+    /* ปุ่ม Mute/Unmute */
+    .mute-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        transition: all 0.3s;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mute-btn:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+
+    /* Volume Slider */
+    .volume-slider {
+        width: 100px;
+        height: 6px;
+        -webkit-appearance: none;
+        appearance: none;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.5s;
+    }
+
+    .volume-slider:hover {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Slider Thumb */
+    .volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        transition: all 0.3s;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+
+    .volume-slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: white;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        border: none;
+        transition: all 0.3s;
+    }
+
+    .volume-slider::-moz-range-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Volume Level Indicator */
+    .volume-level {
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        min-width: 40px;
+        text-align: center;
+    }
+</style>
+
+<div class="left-low">
+    <div class="music-controls">
+        <button class="mute-btn" id="muteBtn" onclick="toggleMute()">
+            🔊
+        </button>
+        <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider"
+            oninput="changeVolume(this.value)">
+        <span class="volume-level" id="volumeLevel">50%</span>
+    </div>
+</div>
+
+<script>
+// ฟังก์ชันสำหรับ music controls (ถ้า black.html ยังไม่มี ให้เพิ่มเข้าไป)
+function toggleMute() {
+    const audio = document.getElementById('bgMusic');
+    const muteBtn = document.getElementById('muteBtn');
+    
+    if (audio.muted) {
+        audio.muted = false;
+        muteBtn.textContent = '🔊';
+    } else {
+        audio.muted = true;
+        muteBtn.textContent = '🔇';
+    }
+    resetCollapseTimer();
+}
+
+function changeVolume(value) {
+    const audio = document.getElementById('bgMusic');
+    const volumeLevel = document.getElementById('volumeLevel');
+    const muteBtn = document.getElementById('muteBtn');
+    
+    audio.volume = value / 100;
+    volumeLevel.textContent = value + '%';
+
+    if (value == 0) {
+        muteBtn.textContent = '🔇';
+        audio.muted = true;
+    } else {
+        audio.muted = false;
+        if (value < 30) {
+            muteBtn.textContent = '🔈';
+        } else if (value < 70) {
+            muteBtn.textContent = '🔉';
+        } else {
+            muteBtn.textContent = '🔊';
+        }
+    }
+    resetCollapseTimer();
+}
+
+function collapseControls() {
+    const musicControls = document.querySelector('.music-controls');
+    if (musicControls) {
+        musicControls.classList.add('collapsed');
+    }
+}
+
+function expandControls() {
+    const musicControls = document.querySelector('.music-controls');
+    if (musicControls) {
+        musicControls.classList.remove('collapsed');
+        resetCollapseTimer();
+    }
+}
+
+let collapseTimeout;
+function resetCollapseTimer() {
+    clearTimeout(collapseTimeout);
+    collapseTimeout = setTimeout(collapseControls, 2000);
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    const musicControls = document.querySelector('.music-controls');
+    const volumeSlider = document.getElementById('volumeSlider');
+    
+    if (musicControls) {
+        musicControls.addEventListener('mouseenter', expandControls);
+        musicControls.addEventListener('mouseleave', resetCollapseTimer);
+        musicControls.addEventListener('click', expandControls);
+    }
+    
+    if (volumeSlider) {
+        volumeSlider.addEventListener('input', function () {
+            changeVolume(this.value);
+        });
+    }
+    
+    resetCollapseTimer();
+});
+</script>
