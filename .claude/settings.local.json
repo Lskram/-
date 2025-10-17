@@ -1,7 +1,26 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(ssh:*)",
+      "Bash(sshpass -p 'p@ssw0rd@cb' ssh -o StrictHostKeyChecking=no root@147.50.228.51 'echo \"\"Connected successfully\"\"; hostname; pwd')",
+      "Bash(SSHPASS='p@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'whoami && hostname')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'whoami && hostname && pwd')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'ls -la && echo \"\"---\"\" && git --version 2>/dev/null || echo \"\"Git not installed\"\"')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'cd app && git status && echo \"\"---Current Tags---\"\" && git tag -l')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'find /root -name \"\".git\"\" -type d 2>/dev/null | head -10')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'cd /root/app/website-cmm-django && echo \"\"=== Git Status ===\"\" && git status && echo -e \"\"\\n=== Current Branch ===\"\" && git branch && echo -e \"\"\\n=== Existing Tags ===\"\" && git tag -l && echo -e \"\"\\n=== Latest Commits ===\"\" && git log --oneline -5')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null /Users/dew-np/Documents/GitHub/website-cmm-django/smile/smile/seo.py root@147.50.228.51:/root/app/website-cmm-django/smile/smile/seo.py)",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'cd /root/app/website-cmm-django/smile/smile && grep -A 5 \"\"# Songs & Singles\"\" seo.py')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'cd /root/app/website-cmm-django && docker-compose ps')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'cd /root/app/website-cmm-django && ps aux | grep -E \"\"python|gunicorn|uwsgi|django\"\" | grep -v grep')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'kill -HUP 3083877 && echo \"\"Gunicorn reloaded successfully\"\"')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'ps aux | grep gunicorn | grep -v grep | wc -l && curl -s -o /dev/null -w \"\"%{http_code}\"\" http://localhost:8000/')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'curl -s http://localhost:8000/sitemap.xml | head -50')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'curl -s http://localhost:8000/ | grep -A 5 \"\"<meta name=\\\"\"keywords\\\"\"\"\"')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'curl -s -o /dev/null -w \"\"%{http_code}\"\" http://localhost:8000/sitemap.xml && echo \"\" - Sitemap status\"\"')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'curl -s http://localhost:8000/ | grep -E \"\"<meta (property=\\\"\"og:|name=\\\"\"twitter:|name=\\\"\"description\\\"\")\"\" | head -10')",
+      "Bash(SSHPASS='P@ssw0rd@cb' sshpass -e ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@147.50.228.51 'curl -s http://localhost:8000/ | grep -A 20 \"\"application/ld+json\"\" | head -25')"
     ],
     "deny": [],
     "ask": []
