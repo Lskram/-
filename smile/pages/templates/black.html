@@ -65,6 +65,17 @@
     <meta name="theme-color" content="#1a1a2e">
     <meta name="msapplication-TileColor" content="#1a1a2e">
 
+    <!-- 🎯 Favicon -->
+    {% if SITE_SETTINGS.favicon %}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ SITE_SETTINGS.favicon.url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ SITE_SETTINGS.favicon.url }}">
+    <link rel="shortcut icon" href="{{ SITE_SETTINGS.favicon.url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ SITE_SETTINGS.favicon.url }}">
+    {% else %}
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+    {% endif %}
+
     <style>
         * {
             margin: 0;
@@ -1056,14 +1067,14 @@
             align-items: center;
             justify-content: center;
             height: 90vh;
-            max-height: 800px;
+            max-height: 1200px;
             width: 100%;
             max-width: 400px;
             position: relative;
             overflow: hidden;
         }
 
-        /* คอนเทนเนอร์ของวิดีโอ - แสดง 3 การ์ดพอดี */
+        /* คอนเทนเนอร์ของวิดีโอ - แสดง 4 การ์ดพอดี */
         .video-list-container {
             display: flex;
             flex-direction: column;
@@ -1071,8 +1082,8 @@
             padding: 20px 10px;
             overflow-y: auto;
             overflow-x: hidden;
-            height: calc(260px * 3 + 15px * 2 + 40px);
-            max-height: calc(260px * 3 + 15px * 2 + 40px);
+            height: calc(260px * 4 + 15px * 3 + 40px);
+            max-height: calc(260px * 4 + 15px * 3 + 40px);
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
             margin: auto;
