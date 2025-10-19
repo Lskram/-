@@ -113,30 +113,51 @@
     }
 </style>
 
-<!-- ส่วนบน: 4 กล่อง -->
+<!-- ส่วนบน: Music Platforms (ดึงจาก Database) -->
 <div class="top-boxes">
-    <a href="https://open.spotify.com/track/6xeieYI4KgZDT9emCrN19h?si=51fc28ae3ca64d3d" target="_blank"
-        class="top-box" data-tooltip="Spotify">
-        <img src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify">
-    </a>
-    <a href="https://music.apple.com/th/song/thailand-dan-smile-feat-brownzer/1831206346" target="_blank"
-        class="top-box" data-tooltip="Apple Music">
-        <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="Apple Music">
-    </a>
-    <a href="https://tidal.com/track/452247935/u" target="_blank" class="top-box" data-tooltip="Tidal">
-        <img src="https://cdn.simpleicons.org/tidal/000000" alt="Tidal">
-    </a>
-    <a href="https://www.joox.com/th/single/7ThmtErZRRwtvLth_+AOxg==" target="_blank" class="top-box"
-        data-tooltip="Joox">
-        <svg class="joox-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <path
-                d="M 35 15 L 55 15 L 55 60 Q 55 80 35 80 Q 15 80 15 60 L 25 60 Q 25 70 35 70 Q 45 70 45 60 L 45 25 L 35 25 Z"
-                fill="white" opacity="0.9" />
-            <rect x="58" y="25" width="4" height="25" fill="white" opacity="0.6" rx="2" />
-            <rect x="65" y="30" width="4" height="15" fill="white" opacity="0.4" rx="2" />
-        </svg>
-    </a>
-    <a href="https://youtu.be/3ThyF7iBM84" target="_blank" class="top-box" data-tooltip="YouTube Music">
-        <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="YouTube Music">
-    </a>
+    {% if MUSIC_PLATFORMS %}
+        {% for platform in MUSIC_PLATFORMS %}
+        <a href="{{ platform.platform_url }}" target="_blank" class="top-box" data-tooltip="{{ platform.display_name }}">
+            {% if platform.platform_name == 'spotify' %}
+                <img src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify">
+            {% elif platform.platform_name == 'apple_music' %}
+                <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="Apple Music">
+            {% elif platform.platform_name == 'tidal' %}
+                <img src="https://cdn.simpleicons.org/tidal/000000" alt="TIDAL">
+            {% elif platform.platform_name == 'joox' %}
+                <svg class="joox-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 35 15 L 55 15 L 55 60 Q 55 80 35 80 Q 15 80 15 60 L 25 60 Q 25 70 35 70 Q 45 70 45 60 L 45 25 L 35 25 Z" fill="white" opacity="0.9" />
+                    <rect x="58" y="25" width="4" height="25" fill="white" opacity="0.6" rx="2" />
+                    <rect x="65" y="30" width="4" height="15" fill="white" opacity="0.4" rx="2" />
+                </svg>
+            {% elif platform.platform_name == 'youtube_music' %}
+                <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="YouTube Music">
+            {% else %}
+                <!-- Default icon for other platforms -->
+                <img src="https://cdn.simpleicons.org/musicbrainz/FFFFFF" alt="{{ platform.display_name }}">
+            {% endif %}
+        </a>
+        {% endfor %}
+    {% else %}
+        <!-- Fallback: แสดง default platforms ถ้าไม่มีข้อมูลใน database -->
+        <a href="https://open.spotify.com/artist/1SpDME75zqNrT9mKXNjudb" target="_blank" class="top-box" data-tooltip="Spotify">
+            <img src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify">
+        </a>
+        <a href="https://music.apple.com/th/song/thailand-dan-smile-feat-brownzer/1831206346" target="_blank" class="top-box" data-tooltip="Apple Music">
+            <img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="Apple Music">
+        </a>
+        <a href="https://tidal.com/artist/64842466" target="_blank" class="top-box" data-tooltip="TIDAL">
+            <img src="https://cdn.simpleicons.org/tidal/000000" alt="TIDAL">
+        </a>
+        <a href="https://www.joox.com/th/artist/xtSR7XQ8TiEk7CFQWMuVUg==" target="_blank" class="top-box" data-tooltip="Joox">
+            <svg class="joox-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 35 15 L 55 15 L 55 60 Q 55 80 35 80 Q 15 80 15 60 L 25 60 Q 25 70 35 70 Q 45 70 45 60 L 45 25 L 35 25 Z" fill="white" opacity="0.9" />
+                <rect x="58" y="25" width="4" height="25" fill="white" opacity="0.6" rx="2" />
+                <rect x="65" y="30" width="4" height="15" fill="white" opacity="0.4" rx="2" />
+            </svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UCtLnit6sHfOHgMNSshwdVow" target="_blank" class="top-box" data-tooltip="YouTube Music">
+            <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="YouTube Music">
+        </a>
+    {% endif %}
 </div>

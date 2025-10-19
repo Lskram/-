@@ -3,6 +3,7 @@ from django.http import JsonResponse
 from django.conf import settings
 from django.views.decorators.cache import cache_page
 from videos.models import Video_Recommended, Caster
+from pages.models import YouTubeVideo
 import requests
 from datetime import datetime
 
@@ -40,13 +41,13 @@ def test_images_page(request):
     return render(request, 'test_images.html', context)
 
 
-@cache_page(60 * 60)  # Cache เป็นเวลา 1 ชั่วโมง (3600 วินาที) เพื่อลดการเรียก YouTube API
+@cache_page(60 * 3)  # Cache เป็นเวลา 3 นาที (180 วินาที) เพื่อให้ sync ไวขึ้น
 def get_youtube_comments(request):
     """
     API endpoint สำหรับดึง YouTube comments พร้อม caching
     GET /api/youtube-comments/?video_id=cIJQrqAHpZI
 
-    ✅ Cache: 1 ชั่วโมง เพื่อประหยัด YouTube API quota และเพิ่มความเร็ว
+    ✅ Cache: 3 นาที เพื่อให้ comments ใหม่แสดงเร็ว พร้อมประหยัด API quota
     """
     video_id = request.GET.get('video_id', 'cIJQrqAHpZI')  # Default video
 
@@ -65,7 +66,7 @@ def get_youtube_comments(request):
             'key': api_key,
             'videoId': video_id,
             'part': 'snippet',
-            'maxResults': 20,  # ดึงมา 20 comments
+            'maxResults': 30,  # ดึงมา 30 comments (เพิ่มจาก 20)
             'order': 'time',  # เรียงตามเวลาใหม่ล่าสุดก่อน
             'textFormat': 'plainText'
         }
