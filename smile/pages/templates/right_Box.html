@@ -1,338 +1,51 @@
-<style>
-    /* คอนเทนเนอร์ของวิดีโอ - แสดงแค่ 5 รายการ + 2 ส่วนเลื่อน */
-    .video-list-container {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        padding: 100px 15px;
-        overflow-y: auto;
-        overflow-x: hidden;
-        height: 100%;
-        max-height: 100%;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-        position: relative;
-        width: 100%;
+<!-- 🟨 กล่องขวา - Video List -->
+<div class="right video-list">
+    <!-- Fade overlays -->
+    <div class="fade-top"></div>
+    <div class="fade-bottom"></div>
 
-        /* Mask image สำหรับ fade */
-        -webkit-mask-image: linear-gradient(to bottom,
-                transparent 0%,
-                black 80px,
-                black calc(100% - 80px),
-                transparent 100%);
-        mask-image: linear-gradient(to bottom,
-                transparent 0%,
-                black 80px,
-                black calc(100% - 80px),
-                transparent 100%);
+    <div class="video-list-container">
+        {% for video in videos %}
+        <div class="business-card video-card" data-video-url="{{ video.song_url }}">
+            <!-- Play Icon -->
+            <div class="video-play-icon">▶</div>
 
-        /* เพิ่มบรรทัดนี้เพื่อทำให้ scroll smooth */
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-    }
+            <!-- รูปภาพ Thumbnail -->
+            <img src="{{ video.thumbnail_url }}" alt="{{ video.title }}" class="video-thumbnail">
 
-    /* 🎴 การ์ดวิดีโอ */
-    .video-card {
-        background: transparent;
-        padding: 0;
-        min-height: auto;
-        display: flex;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        height: 90px;
-        overflow: hidden;
-        position: relative;
-        z-index: 1;
-        border-radius: 10px;
-        text-decoration: none;
-        color: white;
-        flex-shrink: 0;
-        cursor: pointer;
-    }
+            <!-- ข้อมูลวิดีโอ -->
+            <div class="video-info">
+                <!-- ชื่อเพลง/วิดีโอ -->
+                <div class="video-title">
+                    {{ video.title }}
+                </div>
 
-    /* แสงเรืองเบาๆ เมื่อยังไม่ hover */
-    .video-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg,
-                rgba(100, 200, 255, 0.05) 0%,
-                transparent 50%,
-                rgba(150, 100, 255, 0.05) 100%);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
-        z-index: 0;
-    }
+                <!-- แพลตฟอร์ม, ศิลปิน และประเภท -->
+                <div class="video-meta-info">
+                    <!-- Platform -->
+                    <div class="video-platform">
+                        {{ video.platform }}
+                    </div>
 
-    .video-card:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.4);
-        transform: translateY(-5px) scale(1.03) !important;
-        box-shadow:
-            0 8px 30px rgba(0, 0, 0, 0.5),
-            0 0 40px rgba(100, 200, 255, 0.5),
-            0 0 60px rgba(150, 100, 255, 0.4),
-            0 0 80px rgba(255, 100, 200, 0.3);
-    }
+                    <!-- ชื่อศิลปิน - Badge สีชมพูคล้าย Youtube -->
+                    <div class="video-artist-badge">
+                        {{ video.artist }}
+                    </div>
 
-    .video-card:hover::before {
-        opacity: 1;
-    }
-
-    .video-thumbnail {
-        width: 160px;
-        height: 90px;
-        object-fit: cover;
-        display: block;
-        border-radius: 8px 0 0 8px;
-        flex-shrink: 0;
-        transition: all 0.4s ease;
-        position: relative;
-        z-index: 1;
-    }
-
-    .video-card:hover .video-thumbnail {
-        transform: scale(1.08);
-        filter: brightness(1.1);
-    }
-
-    .video-info {
-        padding: 12px 15px;
-        color: white;
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
-        position: relative;
-        z-index: 1;
-    }
-
-    .video-title {
-        font-size: 13px;
-        font-weight: 500;
-        margin-bottom: 4px;
-        line-height: 1.3;
-        color: white;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        -webkit-box-orient: vertical;
-        transition: all 0.3s ease;
-    }
-
-    .video-card:hover .video-title {
-        color: #ffffff;
-        text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
-    }
-
-    .video-channel {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.6);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        transition: all 0.3s ease;
-        margin-bottom: 4px;
-    }
-
-    .video-card:hover .video-channel {
-        color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Meta Info Container (Platform + Types) */
-    .video-meta-info {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 4px;
-        align-items: center;
-    }
-
-    /* Platform tag สวยงาม */
-    .video-platform {
-        font-size: 10px;
-        color: rgba(255, 255, 255, 0.7);
-        background: linear-gradient(135deg,
-                rgba(100, 200, 255, 0.2) 0%,
-                rgba(150, 100, 255, 0.2) 100%);
-        padding: 3px 8px;
-        border-radius: 10px;
-        display: inline-block;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        transition: all 0.3s ease;
-        backdrop-filter: blur(5px);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: fit-content;
-    }
-
-    .video-card:hover .video-platform {
-        background: linear-gradient(135deg,
-                rgba(100, 200, 255, 0.4) 0%,
-                rgba(150, 100, 255, 0.4) 100%);
-        border-color: rgba(255, 255, 255, 0.4);
-        color: rgba(255, 255, 255, 1);
-        box-shadow:
-            0 0 10px rgba(100, 200, 255, 0.5),
-            0 0 20px rgba(150, 100, 255, 0.3);
-    }
-
-    /* Type Badge Styling */
-    .video-type-item {
-        font-size: 9px;
-        color: rgba(255, 255, 255, 0.75);
-        background: linear-gradient(135deg,
-                rgba(255, 150, 100, 0.2) 0%,
-                rgba(255, 100, 150, 0.2) 100%);
-        padding: 2px 7px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        transition: all 0.3s ease;
-        backdrop-filter: blur(3px);
-        white-space: nowrap;
-        line-height: 1.4;
-        display: inline-block;
-    }
-
-    .video-card:hover .video-type-item {
-        background: linear-gradient(135deg,
-                rgba(255, 150, 100, 0.35) 0%,
-                rgba(255, 100, 150, 0.35) 100%);
-        border-color: rgba(255, 255, 255, 0.3);
-        color: rgba(255, 255, 255, 0.95);
-        box-shadow:
-            0 0 8px rgba(255, 150, 100, 0.4),
-            0 0 15px rgba(255, 100, 150, 0.3);
-    }
-
-    /* Play icon overlay สำหรับวิดีโอ */
-    .video-card::after {
-        content: '▶';
-        position: absolute;
-        top: 50%;
-        left: 80px;
-        transform: translate(-50%, -50%) scale(0.8);
-        font-size: 24px;
-        color: white;
-        opacity: 0;
-        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-        pointer-events: none;
-        z-index: 3;
-        background: rgba(0, 0, 0, 0.6);
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding-left: 3px;
-    }
-
-    .video-card:hover::after {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.2);
-        background: rgba(0, 0, 0, 0.85);
-        box-shadow:
-            0 0 20px rgba(0, 0, 0, 0.5),
-            0 0 30px rgba(100, 200, 255, 0.6),
-            0 0 40px rgba(150, 100, 255, 0.4);
-    }
-
-    /* Scrollbar สำหรับกล่องขวา */
-    .video-list-container::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .video-list-container::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .video-list-container::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.3);
-        border-radius: 10px;
-    }
-
-    .video-list-container::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.5);
-    }
-
-    /* 📱 Responsive สำหรับหน้าจอมือถือ */
-    @media (max-width: 1024px) {
-        .video-list-container {
-            height: 400px;
-            max-height: 400px;
-        }
-    }
-
-    @media (max-width: 640px) {
-        .video-list-container {
-            padding: 80px 12px;
-            height: 350px;
-            max-height: 350px;
-        }
-
-        .video-info {
-            padding: 8px 12px;
-        }
-
-        .video-title {
-            font-size: 12px;
-        }
-
-        .video-channel {
-            font-size: 10px;
-        }
-
-        .video-platform,
-        .video-type-item {
-            font-size: 8px;
-            padding: 2px 6px;
-        }
-
-        .video-meta-info {
-            gap: 4px;
-        }
-    }
-</style>
-
-<!-- Video List Container - แสดงแค่ 5 รายการชัดเจน + 2 ส่วนเลื่อน -->
-<div class="video-list-container">
-    {% for video in videos %}
-    <!-- การ์ดวิดีโอ - ใช้ song_url ตาม Model -->
-    <div class="video-card" 
-         data-video-url="{{ video.song_url }}"
-         data-title="{{ video.title }}">
-        <img src="{{ video.thumbnail_url }}" alt="{{ video.title }}" class="video-thumbnail">
-        <div class="video-info">
-            <div class="video-title">{{ video.title }}</div>
-            <div class="video-channel">{{ video.artist }}</div>
-
-            <!-- แพลตฟอร์มและประเภท -->
-            <div class="video-meta-info">
-                <div class="video-platform">{{ video.platform }}</div>
-
-                <!-- Types - แต่ละ type แยก badge -->
-                {% for type in video.types.all %}
-                <div class="video-type-item">{{ type.name }}</div>
-                {% empty %}
-                <div class="video-type-item">ไม่ระบุ</div>
-                {% endfor %}
+                    <!-- Types - แต่ละ type แยก badge -->
+                    {% for type in video.types.all %}
+                    <div class="video-type-item">
+                        {{ type.name }}
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
+        {% empty %}
+        <!-- กรณีไม่มีข้อมูล -->
+        <div style="color: white; text-align: center; padding: 30px; background: rgba(0, 0, 0, 0.5); border-radius: 15px; font-size: 16px; font-weight: 600; backdrop-filter: blur(10px);">
+            ไม่มีวิดีโอในขณะนี้
+        </div>
+        {% endfor %}
     </div>
-    {% empty %}
-    <!-- กรณีไม่มีข้อมูล -->
-    <div style="color: rgba(255, 255, 255, 0.6); text-align: center; padding: 40px 20px; font-size: 14px;">
-        ไม่มีวิดีโอในขณะนี้
-    </div>
-    {% endfor %}
 </div>

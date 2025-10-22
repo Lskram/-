@@ -5,29 +5,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
 
-    <!-- 🎨 โหลดไฟล์ CSS สำหรับปรับค่า Layout -->
-    <link rel="stylesheet" href="{% static 'pages/css/layout-config.css' %}">
+    <!-- 🔍 SEO Meta Tags -->
+    <title>{{ SEO_META.title|default:"Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ" }}</title>
+    <meta name="description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย | ที่ปรึกษาธุรกิจออนไลน์ | Digital Marketing' }}">
+    <meta name="keywords" content="{{ SEO_META.keywords|default:'CMM, Crystal Music and Media, GIFTcyou, Thailand Dan Smile, ShiOzzy, Thai Pop, T-Pop, Girl Group Thailand, นักร้องไทย, ศิลปินไทย, เพลงใหม่ไทย, เพลงแดนซ์ไทย, Dance Performance, Official Music Video, ทีมไลฟ์สดมืออาชีพ, Shopee Live, TikTok Live, MCN ไทย, Digital Marketing, Influencer Marketing, KOL รีวิวสินค้า, YouTube Music, Spotify Thailand' }}">
+    <meta name="author" content="{{ SEO_META.author|default:'Crystal Music & Media' }}">
+    <meta name="robots" content="{{ SEO_META.robots|default:'index, follow' }}">
+    <meta name="language" content="{{ SEO_META.language|default:'th' }}">
+    <meta name="revisit-after" content="{{ SEO_META.revisit_after|default:'7 days' }}">
+    <link rel="canonical" href="{{ SEO_OG.url|default:SITE_URL }}">
 
-    <!-- 🎯 โหลดไฟล์ CSS สำหรับปรับการจัดวางเนื้อหา -->
-    <link rel="stylesheet" href="{% static 'pages/css/content-alignment.css' %}">
+    <!-- Google Search Console Verification -->
+    {% if GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">{% endif %}
 
-    <!-- ⭐ โหลดไฟล์ CSS สำหรับ Config ของ Components -->
-    <!-- กล่องซ้าย -->
-    <link rel="stylesheet" href="{% static 'pages/css/left-top-config.css' %}">
-    <link rel="stylesheet" href="{% static 'pages/css/left-mid-config.css' %}"> <!-- ⭐ เพิ่ม -->
-    <link rel="stylesheet" href="{% static 'pages/css/left-low-config.css' %}">
+    <!-- Facebook Domain Verification -->
+    {% if FACEBOOK_DOMAIN_VERIFICATION %}<meta name="facebook-domain-verification" content="{{ FACEBOOK_DOMAIN_VERIFICATION }}">{% endif %}
 
-    <!-- กล่องกลาง -->
-    <link rel="stylesheet" href="{% static 'pages/css/middle-top-config.css' %}">
-    <link rel="stylesheet" href="{% static 'pages/css/middle-config.css' %}">
-    <link rel="stylesheet" href="{% static 'pages/css/mid-low-config.css' %}">
+    <!-- 📱 Open Graph / Facebook / LINE / Instagram -->
+    <meta property="og:type" content="{{ SEO_OG.type|default:'website' }}">
+    <meta property="og:url" content="{{ SEO_OG.url|default:SITE_URL }}">
+    <meta property="og:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta property="og:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ Shopee Live, TikTok Live | MCN ไทย' }}">
+    <meta property="og:image" content="{% if SEO_OG.image %}{{ SEO_OG.image }}{% else %}{{ SITE_URL }}/static/images/cmm-og-image.png{% endif %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Crystal Music & Media - ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ">
+    <meta property="og:site_name" content="{{ SEO_OG.site_name|default:'Crystal Music & Media' }}">
+    <meta property="og:locale" content="{{ SEO_OG.locale|default:'th_TH' }}">
+    {% if FACEBOOK_APP_ID %}<meta property="fb:app_id" content="{{ FACEBOOK_APP_ID }}">{% endif %}
 
-    <!-- กล่องขวา -->
-    <link rel="stylesheet" href="{% static 'pages/css/right-top-config.css' %}"> <!-- ⭐ เพิ่ม -->
-    <link rel="stylesheet" href="{% static 'pages/css/right-mid-config.css' %}"> <!-- ⭐ เพิ่ม -->
-    <link rel="stylesheet" href="{% static 'pages/css/right-low-config.css' %}"> <!-- ⭐ เพิ่ม -->
+    <!-- 🐦 Twitter Card -->
+    <meta name="twitter:card" content="{{ SEO_TWITTER.card|default:'summary_large_image' }}">
+    <meta name="twitter:site" content="{{ SEO_TWITTER.site|default:'@CMMOfficial' }}">
+    <meta name="twitter:creator" content="{{ SEO_TWITTER.creator|default:'@CMMOfficial' }}">
+    <meta name="twitter:title" content="{{ SEO_META.title|default:'Crystal Music & Media | ค่ายเพลง MCN และทีมไลฟ์สตรีมมืออาชีพ' }}">
+    <meta name="twitter:description" content="{{ SEO_META.description|default:'CMM - Crystal Music & Media ค่ายเพลงไทยสายแดนซ์ | ศิลปิน GIFTcyou, Thailand Dan Smile, ShiOzzy | ทีมไลฟ์สดมืออาชีพ' }}">
+    <meta name="twitter:image" content="{% if SEO_OG.image %}{{ SEO_OG.image }}{% else %}{{ SITE_URL }}/static/images/cmm-og-image.png{% endif %}">
+
+    <!-- 🌐 JSON-LD Structured Data -->
+    {% if SEO_SCHEMAS_JSON %}
+    <script type="application/ld+json">
+    {{ SEO_SCHEMAS_JSON|safe }}
+    </script>
+    {% endif %}
+
+    <!-- 📊 Google Analytics 4 -->
+    {% if GOOGLE_ANALYTICS_ID %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ GOOGLE_ANALYTICS_ID }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ GOOGLE_ANALYTICS_ID }}');
+    </script>
+    {% endif %}
+
+    <!-- 🎨 Theme Color -->
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="msapplication-TileColor" content="#1a1a2e">
 
     <style>
         * {
@@ -36,20 +72,16 @@
             box-sizing: border-box;
         }
 
-        html,
         body {
-            height: 100vh;
-            width: 100vw;
-            overflow: hidden;
             background: #1a1a2e;
             color: white;
             font-family: Arial, sans-serif;
-        }
-
-        body {
+            height: 100vh;
             display: flex;
-            margin: 0;
-            padding: 0;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
         }
 
         /* 🎥 วิดีโอพื้นหลัง */
@@ -74,6 +106,1069 @@
             background: rgba(0, 0, 0, 0.3);
             z-index: -1;
         }
+
+        /* 📦 กล่องหลัก 3 คอลัมน์ */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            width: 98%;
+            height: 90vh;
+            max-width: 2200px;
+        }
+
+        /* 🟦 กล่องซ้าย - YouTube Comments */
+        .left {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            width: 85%;
+            height: 75%;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* YouTube Comments Container */
+        .youtube-comments-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Comments Header */
+        .comments-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .comments-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comments-count {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        /* Comments List */
+        .comments-list {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+        }
+
+        .comments-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .comments-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .comments-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .comments-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Individual Comment */
+        .comment-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(5px);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .comment-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-author-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-author {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .comment-text {
+            font-size: 13px;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            word-wrap: break-word;
+        }
+
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .comment-likes {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comment-likes:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Loading State */
+        .comments-loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* 🟩 กล่องกลาง - แบ่งเป็น 3 ส่วน (บน กลาง ล่าง) */
+        .center {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            height: 100%;
+        }
+
+        /* 🎵 ปุ่มควบคุมเสียงเพลง */
+        .music-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.5s ease;
+            max-width: 300px;
+            overflow: hidden;
+            opacity: 1;
+        }
+
+        .music-controls.collapsed {
+            max-width: 60px;
+            padding: 15px;
+            opacity: 0.2;
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .music-controls.collapsed .volume-slider,
+        .music-controls.collapsed .volume-level {
+            opacity: 0;
+            width: 0;
+            pointer-events: none;
+        }
+
+        .music-controls:hover {
+            background: rgba(0, 0, 0, 0.85);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            opacity: 1 !important;
+            max-width: 300px !important;
+        }
+
+        /* ปุ่ม Mute/Unmute */
+        .mute-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mute-btn:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        /* Volume Slider */
+        .volume-slider {
+            width: 100px;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.5s;
+        }
+
+        .volume-slider:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Slider Thumb */
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .volume-slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Volume Level Indicator */
+        .volume-level {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* 🎨 Logo CMM - มุมบนซ้าย ไม่กระทบ layout */
+        .logo-container {
+            position: absolute;
+            top: 0px;
+            left: 140px;
+            z-index: 500;
+            pointer-events: none;
+        }
+
+        .logo-container img {
+            height: 215px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+            transform: scale(1.05);
+        }
+
+        /* 📱 Responsive สำหรับหน้าจอมือถือ */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+                height: auto;
+                min-height: 100vh;
+                padding: 10px;
+                gap: 15px;
+            }
+
+            .left {
+                width: 100%;
+                height: 400px;
+                margin: 0;
+            }
+
+            /* Logo responsive tablet */
+            .logo-container {
+                top: 15px;
+                left: 95px;
+            }
+
+            .logo-container img {
+                height: 130px;
+            }
+
+            /* Comments responsive */
+            .comments-header h3 {
+                font-size: 16px;
+            }
+
+            .comment-item {
+                padding: 10px;
+            }
+
+            .comment-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .comment-author {
+                font-size: 12px;
+            }
+
+            .comment-text {
+                font-size: 12px;
+            }
+
+            .center {
+                gap: 15px;
+            }
+
+            .music-controls {
+                bottom: 25px;
+                left: 25px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                height: auto;
+                overflow-x: hidden;
+            }
+
+            .container {
+                width: 100%;
+                padding: 10px;
+                gap: 15px;
+            }
+
+            /* 📱 Mobile Bottom Sheet สำหรับ Comments */
+            .left {
+                position: fixed;
+                bottom: -450px; /* ซ่อนใต้หน้าจอ */
+                left: 0;
+                right: 0;
+                height: 500px;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 20px;
+                z-index: 1001;
+                border-radius: 25px 25px 0 0;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .left.show {
+                bottom: 0; /* เลื่อนขึ้นมาแสดง */
+            }
+
+            /* ปุ่ม Handle สำหรับลาก */
+            .left::before {
+                content: '';
+                position: absolute;
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 40px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.4);
+                border-radius: 2px;
+            }
+
+            /* Logo responsive mobile - ย่อลง */
+            .logo-container {
+                top: 10px;
+                left: 15px;
+            }
+
+            .logo-container img {
+                height: 60px; /* ลดจาก 95px */
+            }
+
+            .comments-header h3 {
+                font-size: 16px;
+            }
+
+            .comment-item {
+                padding: 12px;
+                margin-bottom: 10px;
+                min-height: 60px; /* เพิ่ม touch target */
+            }
+
+            .comment-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+            }
+
+            .comment-author {
+                font-size: 13px;
+            }
+
+            .comment-time {
+                font-size: 11px;
+            }
+
+            .comment-text {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .comment-actions {
+                font-size: 11px;
+                gap: 12px;
+                margin-top: 10px;
+            }
+
+            /* ปุ่มควบคุมเพลง - ย้ายไปมุมล่างซ้าย */
+            .music-controls {
+                bottom: 15px;
+                left: 15px;
+                padding: 12px 15px;
+                gap: 10px;
+                z-index: 999; /* ต่ำกว่า bottom sheet */
+            }
+
+            .music-controls.collapsed {
+                padding: 12px;
+            }
+
+            .volume-slider {
+                width: 60px;
+            }
+
+            .volume-level {
+                font-size: 12px;
+                min-width: 30px;
+            }
+
+            .mute-btn {
+                font-size: 22px;
+                padding: 8px;
+            }
+
+            /* เพิ่ม padding bottom ให้ content หลัก */
+            .center {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* 💬 ปุ่มเปิด/ปิด Comments สำหรับ Mobile */
+        .comments-toggle-btn {
+            display: none; /* ซ่อนบน desktop */
+        }
+
+        @media (max-width: 640px) {
+            .comments-toggle-btn {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                position: fixed;
+                bottom: 80px;
+                right: 15px;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.15) 100%);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                padding: 14px 20px;
+                border-radius: 30px;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 700;
+                color: white;
+                transition: all 0.3s ease;
+                user-select: none;
+            }
+
+            .comments-toggle-btn:active {
+                transform: scale(0.95);
+            }
+
+            .comments-toggle-btn:hover {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.25) 100%);
+                border-color: rgba(255, 255, 255, 0.6);
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            }
+
+            .comments-badge {
+                background: rgba(255, 50, 100, 0.9);
+                color: white;
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: 12px;
+                min-width: 22px;
+                text-align: center;
+            }
+        }
+
+        /* Overlay สำหรับปิด Bottom Sheet เมื่อคลิกข้างนอก */
+        .comments-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 640px) {
+            .comments-overlay.show {
+                display: block;
+                opacity: 1;
+            }
+        }
+
+        /* 🎴 Modern Bright Glass Card Design with White Watermark */
+        .business-card.video-card {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.45) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0.5) 100%
+            );
+            backdrop-filter: blur(25px) saturate(150%) brightness(1.35);
+            -webkit-backdrop-filter: blur(25px) saturate(150%) brightness(1.35);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 24px;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%;
+            height: auto;
+            min-height: 250px;
+            overflow: hidden;
+            position: relative;
+            box-shadow:
+                0 8px 32px rgba(255, 255, 255, 0.25),
+                0 4px 16px rgba(100, 180, 255, 0.15),
+                0 2px 8px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+            margin: 0 auto;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* White Watermark Pattern Overlay */
+        .business-card.video-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.08) 0px,
+                    rgba(255, 255, 255, 0.08) 2px,
+                    transparent 2px,
+                    transparent 8px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(255, 255, 255, 0.08) 0px,
+                    rgba(255, 255, 255, 0.08) 2px,
+                    transparent 2px,
+                    transparent 8px
+                );
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        /* Bright Light Shimmer Effect */
+        .business-card.video-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.5) 0%,
+                rgba(255, 255, 255, 0.3) 20%,
+                rgba(200, 230, 255, 0.2) 40%,
+                transparent 60%
+            );
+            animation: shimmer 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                transform: translate(20%, 20%) scale(1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translate(-20%, -20%) scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        .business-card.video-card:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.65) 0%,
+                rgba(255, 255, 255, 0.55) 50%,
+                rgba(255, 255, 255, 0.7) 100%
+            );
+            backdrop-filter: blur(30px) saturate(180%) brightness(1.45);
+            -webkit-backdrop-filter: blur(30px) saturate(180%) brightness(1.45);
+            border-color: rgba(255, 255, 255, 0.9);
+            border-width: 3px;
+            transform: translateY(-10px) scale(1.03) !important;
+            box-shadow:
+                0 12px 48px rgba(255, 255, 255, 0.35),
+                0 8px 24px rgba(120, 200, 255, 0.25),
+                0 4px 12px rgba(255, 255, 255, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                inset 0 -2px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .business-card.video-card:hover::before {
+            opacity: 0.8;
+        }
+
+        .business-card.video-card:hover::after {
+            animation-duration: 3s;
+            opacity: 0.9;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            border-radius: 20px 20px 0 0;
+            flex-shrink: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 3;
+            filter: brightness(1.1) saturate(1.2) contrast(1.05);
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.08),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .business-card.video-card:hover .video-thumbnail {
+            transform: scale(1.06);
+            filter: brightness(1.25) contrast(1.08) saturate(1.3);
+            box-shadow:
+                0 4px 16px rgba(0, 0, 0, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Play Icon Overlay on Thumbnail */
+        .video-play-icon {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            color: #333;
+            font-size: 24px;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            z-index: 4;
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.15),
+                0 0 0 3px rgba(255, 255, 255, 0.5),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+            padding-left: 4px;
+        }
+
+        .business-card.video-card:hover .video-play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(255, 255, 255, 1);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 0 0 4px rgba(255, 255, 255, 0.7),
+                inset 0 2px 8px rgba(255, 255, 255, 1);
+        }
+
+        .video-info {
+            padding: 10px 12px;
+            color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: visible;
+            position: relative;
+            z-index: 3;
+            height: auto;
+            min-height: 80px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(255, 255, 255, 0.85) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            );
+            border-top: 2px solid rgba(255, 255, 255, 1);
+            box-shadow:
+                inset 0 3px 6px rgba(255, 255, 255, 1),
+                inset 0 -2px 4px rgba(255, 255, 255, 0.5),
+                0 -2px 8px rgba(255, 255, 255, 0.3);
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* White Heart Pattern Watermark for Video Info */
+        .video-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 17s-6-4-6-8c0-2 1.5-3 3-3 1.5 0 3 1 3 3 0-2 1.5-3 3-3 1.5 0 3 1 3 3 0 4-6 8-6 8z' fill='rgba(255,255,255,0.12)' stroke='none'/%3E%3C/svg%3E");
+            background-size: 20px 20px;
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 1;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .video-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 0;
+            line-height: 1.3;
+            color: #1a1a1a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.01em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .business-card.video-card:hover .video-title {
+            color: #000;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 1);
+        }
+
+        /* Artist Badge - Pink style like Youtube button (ใน meta-info แถวเดียวกับ platform) */
+        .video-artist-badge {
+            display: inline-block;
+            background: linear-gradient(
+                135deg,
+                #ff1b6b 0%,
+                #ff006e 50%,
+                #d5006d 100%
+            );
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 16px;
+            letter-spacing: 0.5px;
+            box-shadow:
+                0 2px 12px rgba(255, 0, 110, 0.4),
+                0 4px 20px rgba(213, 0, 109, 0.25),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: fit-content;
+        }
+
+        .business-card.video-card:hover .video-artist-badge {
+            background: linear-gradient(
+                135deg,
+                #ff2b7b 0%,
+                #ff1b7e 50%,
+                #e5107d 100%
+            );
+            transform: scale(1.08);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow:
+                0 4px 16px rgba(255, 0, 110, 0.5),
+                0 6px 28px rgba(213, 0, 109, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-platform {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #ff6b9d 0%,
+                #c850c0 50%,
+                #4158d0 100%
+            );
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 5px 12px;
+            border-radius: 16px;
+            display: inline-block;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: fit-content;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            box-shadow:
+                0 2px 12px rgba(198, 80, 192, 0.4),
+                0 4px 20px rgba(65, 88, 208, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .business-card.video-card:hover .video-platform {
+            background: linear-gradient(
+                135deg,
+                #ff79a8 0%,
+                #d560d0 50%,
+                #5568e0 100%
+            );
+            transform: scale(1.08);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow:
+                0 4px 16px rgba(198, 80, 192, 0.5),
+                0 6px 28px rgba(65, 88, 208, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 🟨 กล่องขวา - Video List Container */
+        .right.video-list {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 15px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+            max-height: 800px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* คอนเทนเนอร์ของวิดีโอ - แสดง 3 การ์ดพอดี */
+        .video-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px 10px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: calc(260px * 3 + 15px * 2 + 40px);
+            max-height: calc(260px * 3 + 15px * 2 + 40px);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+            margin: auto;
+            position: relative;
+            width: 100%;
+            scroll-behavior: smooth;
+        }
+
+        /* Fade overlay บน - โปร่งใสมากขึ้น */
+        .fade-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Fade overlay ล่าง - โปร่งใสมากขึ้น */
+        .fade-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(
+                to top,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Scrollbar สำหรับกล่องขวา - สวยงาม */
+        .video-list-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .video-list-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .video-list-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.4),
+                rgba(255, 255, 255, 0.2)
+            );
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-list-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.6),
+                rgba(255, 255, 255, 0.3)
+            );
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Meta info container */
+        .video-meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Type badges */
+        .video-type-item {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .business-card.video-card:hover .video-type-item {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
     </style>
 </head>
 
@@ -84,105 +1179,218 @@
         <source src="{% static 'pages/music/thailanddansmile_Music.MP3' %}" type="audio/mpeg">
     </audio>
 
+    <!-- 🎛️ ปุ่มควบคุมเสียง -->
+    <div class="music-controls">
+        <button class="mute-btn" id="muteBtn" onclick="toggleMute()">
+            🔊
+        </button>
+        <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider"
+            oninput="changeVolume(this.value)">
+        <span class="volume-level" id="volumeLevel">50%</span>
+    </div>
+
     <!-- 🎥 วิดีโอพื้นหลัง -->
     <video class="video-background" autoplay muted loop playsinline>
         <source src="{% static 'pages/videos/background.mp4' %}" type="video/mp4">
     </video>
     <div class="video-overlay"></div>
 
+    <!-- 🎨 Logo CMM - มุมบนซ้าย -->
+    <div class="logo-container">
+        <img src="{% static 'pages/profile/CMM MEdia-Photoroom No BG.png' %}" alt="CMM Media">
+    </div>
+
     <div class="container">
 
-        <!-- 🟦 กล่องซ้าย - 3 ส่วนแนวตั้ง -->
+        <!-- 🟦 กล่องซ้าย - YouTube Comments -->
         <div class="left">
-            <!-- ส่วนบน -->
-            <div class="left-section top">
-                {% include 'left_top.html' %}
-            </div>
+            <div class="youtube-comments-container">
+                <!-- Header -->
+                <div class="comments-header">
+                    <h3>
+                        💬 ความคิดเห็น
+                        <span class="comments-count">(43)</span>
+                    </h3>
+                </div>
 
-            <!-- ส่วนกลาง (คอมเมนท์ - มี scroll) -->
-            <div class="left-section mid">
-                {% include 'left_mid.html' %}
-            </div>
+                <!-- Comments List -->
+                <div class="comments-list">
+                    <!-- Comment 1 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">R</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@ratchawinwannapirun5747</p>
+                                <span class="comment-time">6 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">ขอบมาก มีดีไหมช่วงกราเพลงก็ต้องร้ำก กี่น้องชวาไทยในมาพังกับผ เพลงไทยมะดังไครือไก</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 7</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
 
-            <!-- ส่วนล่าง (ควบคุมเสียง) -->
-            <div class="left-section low">
-                {% include 'left_low.html' %}
+                    <!-- Comment 2 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">H</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@HoneyYuna</p>
+                                <span class="comment-time">4 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">เพลงนี้มี ท่าไม่ยากกิจ girly berry b.nampueng รายงานตัวเจ้าค่ำ</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 4</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment 3 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">M</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@Mew-w7j</p>
+                                <span class="comment-time">15 ชั่วโมงที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">ขอบมาก เพลงเพราะมาก ไม่มีเพลงไวพราะกว่ายืดกเลิว</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 2</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment 4 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">B</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@BigDream_Sarawut</p>
+                                <span class="comment-time">6 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">ดีใช้เห็นที่กลัมท่ามาเพลง ติดที่จดงพื้ที่เป็นที่ดีมากๆๆ ติดที่ GB ❤️ ในวันที่ซวายเดี๋ยว เป็นกี่พลังในเวอร์ชั่นไทย Gift C YOU ยินดีกับที่ในเล้าท่างที่ยิ่งยศครับ 😊</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 8</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment 5 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">S</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@SomchaiThailand</p>
+                                <span class="comment-time">3 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">เพลงนี้ฟังเพราะมากเลยครับ ติดหูสุดๆ</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 5</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment 6 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">N</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@NongNim</p>
+                                <span class="comment-time">2 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">เต้นสวยมากค่ะ รักพี่กิ๊ฟนะคะ 💕</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 12</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+
+                    <!-- Comment 7 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">P</div>
+                            <div class="comment-author-info">
+                                <p class="comment-author">@PeterMusic</p>
+                                <span class="comment-time">5 วันที่ผ่านมา</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">Thailand Dan Smile เจ๋งมาก อยากให้มีเพลงแบบนี้เยอะๆ</p>
+                        <div class="comment-actions">
+                            <span class="comment-likes">👍 6</span>
+                            <span>ตอบกลับ</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- 🟩 กล่องกลาง - 3 ส่วน -->
+        <!-- 🟩 กล่องกลาง -->
         <div class="center">
-            <!-- ส่วนบน -->
-            <div class="center-section top">
-                {% include 'middle_top.html' %}
-            </div>
 
-            <!-- ส่วนกลาง (YouTube - ใหญ่ที่สุด) -->
-            <div class="center-section main">
-                {% include 'middle.html' %}
-            </div>
+            <!-- ส่วนบน: 5 กล่อง - Import จาก middle_top.html -->
+            {% include 'middle_top.html' %}
 
-            <!-- ส่วนล่าง -->
-            <div class="center-section bottom">
-                {% include 'mid-low.html' %}
-            </div>
+            <!-- ส่วนกลาง - Import จาก middle.html -->
+            {% include 'middle.html' %}
+
+            <!-- ส่วนล่าง - Import จาก mid-low.html -->
+            {% include 'mid-low.html' %}
+
         </div>
 
-        <!-- 🟨 กล่องขวา - 3 ส่วนแนวตั้ง -->
-        <div class="right">
-            <!-- ส่วนบน -->
-            <div class="right-section top">
-                {% include 'right_Box-top.html' %}
-            </div>
-
-            <!-- ส่วนกลาง (รายการวิดีโอ - มี scroll) -->
-            <div class="right-section mid">
-                {% include 'right_Box.html' %}
-            </div>
-
-            <!-- ส่วนล่าง -->
-            <div class="right-section low">
-                {% include 'right_Box-low.html' %}
-            </div>
-        </div>
+        <!-- 🟨 กล่องขวา - Video List - Import จาก right_Box.html -->
+        {% include 'right_Box.html' %}
 
     </div>
+
+    <!-- 💬 Mobile: ปุ่มเปิด/ปิด Comments และ Overlay -->
+    <button class="comments-toggle-btn" onclick="toggleComments()">
+        💬 ความคิดเห็น
+        <span class="comments-badge" id="commentsBadge">43</span>
+    </button>
+    <div class="comments-overlay" onclick="closeComments()"></div>
 
     <!-- Load YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
-        // ========================================
-        // Global Variables
-        // ========================================
-        let player;
-        let musicWasPausedByVideo = false;
-        let originalVolume = 0.5;
-        let volumeResumeTimeout;
-
         const audio = document.getElementById('bgMusic');
+        const muteBtn = document.getElementById('muteBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeLevel = document.getElementById('volumeLevel');
+        const musicControls = document.querySelector('.music-controls');
         const youtubeIframe = document.getElementById('youtubeVideo');
+        let collapseTimeout;
+        let musicWasPausedByVideo = false;
+        let player; // YouTube Player object
+        let originalVolume = 0.5; // เก็บระดับเสียงเดิมไว้
+        let volumeResumeTimeout; // Timer สำหรับเปิดเพลงกลับหลังจาก 30 วิ
 
+        // ตั้งค่าเริ่มต้น
         audio.volume = 0.5;
         originalVolume = 0.5;
 
-        // ========================================
-        // YouTube API Ready - สร้าง Player
-        // ========================================
+        // 🎬 YouTube IFrame API Ready
         function onYouTubeIframeAPIReady() {
-            console.log('✅ YouTube IFrame API is ready, creating player...');
+            console.log('YouTube IFrame API is ready, creating player...');
             player = new YT.Player('youtubeVideo', {
                 height: '100%',
                 width: '100%',
-                videoId: 'cIJQrqAHpZI',
+                videoId: 'cIJQrqAHpZI',  // วิดีโอเริ่มต้น
                 playerVars: {
-                    'rel': 0,
-                    'modestbranding': 1,
-                    'fs': 1,
-                    'enablejsapi': 1,
-                    'vq': 'hd1080',
-                    'hd': 1,
-                    'quality': 'highres'
+                    'rel': 0,              // ไม่แสดงวิดีโอแนะนำจากช่องอื่น
+                    'modestbranding': 1,    // ซ่อนโลโก้ YouTube
+                    'fs': 1,                // อนุญาตให้เต็มจอ
+                    'enablejsapi': 1,       // เปิดใช้งาน JavaScript API
+                    'vq': 'hd1080',         // คุณภาพวิดีโอ HD 1080p
+                    'hd': 1,                // บังคับให้ใช้ HD เสมอ
+                    'quality': 'highres'    // คุณภาพสูงสุด (1080p/1440p/2160p)
                 },
                 events: {
                     'onReady': onPlayerReady,
@@ -191,236 +1399,231 @@
             });
         }
 
-        // ========================================
-        // Player Ready - Setup Event Listeners
-        // ========================================
+        // 🎬 เมื่อ Player พร้อมใช้งาน - ตั้งค่า event listeners สำหรับการ์ดวิดีโอ
         function onPlayerReady(event) {
-            console.log('✅ YouTube Player is ready');
+            console.log('YouTube Player is ready');
+
+            // ตั้งค่า click event สำหรับการ์ดวิดีโอ
             setupVideoCardListeners();
         }
 
-        // ========================================
-        // Setup Video Card Click Listeners (with Debug)
-        // ========================================
+        // 🎬 ตั้งค่า event listeners สำหรับการ์ดวิดีโอ
         function setupVideoCardListeners() {
             const videoCards = document.querySelectorAll('.video-card');
-            console.log('🔍 Setting up video card listeners, found:', videoCards.length, 'cards');
+            console.log('Setting up video card listeners, found:', videoCards.length, 'cards');
 
-            // แสดง URL ทั้งหมดที่พบ
-            videoCards.forEach((card, index) => {
-                const url = card.getAttribute('data-video-url');
-                console.log(`  Card ${index + 1}: ${url}`);
-            });
-
-            if (videoCards.length === 0) {
-                console.error('❌ ไม่พบ .video-card เลย! ตรวจสอบว่า right_Box.html โหลดแล้วหรือยัง');
-
-                // ลอง setup อีกครั้งหลัง 2 วินาที
-                setTimeout(() => {
-                    console.log('🔄 พยายาม setup video cards อีกครั้ง...');
-                    setupVideoCardListeners();
-                }, 2000);
-                return;
-            }
-
-            videoCards.forEach((card, index) => {
+            videoCards.forEach(card => {
                 card.style.cursor = 'pointer';
-
-                card.addEventListener('click', function (e) {
+                card.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
 
-                    console.log('='.repeat(50));
-                    console.log('🎬 คลิกการ์ดที่:', index + 1);
-                    console.log('📋 Title:', this.getAttribute('data-title'));
+                    // ดึง URL จาก data-video-url attribute
+                    const videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl;
+                    console.log('Video URL clicked:', videoUrl);
 
-                    // ลองดึง URL ก่อน
-                    let videoUrl = this.getAttribute('data-video-url') || this.dataset.videoUrl || '';
-                    console.log('📎 Video URL:', videoUrl);
+                    if (videoUrl) {
+                        const videoId = getYouTubeVideoId(videoUrl);
+                        console.log('Extracted video ID:', videoId);
 
-                    // ถ้าไม่มี URL ลองดึง Video ID โดยตรง
-                    let videoId = null;
-
-                    if (videoUrl && videoUrl.trim() !== '') {
-                        videoId = getYouTubeVideoId(videoUrl);
-                        console.log('📹 Video ID (from URL):', videoId);
-                    } else {
-                        // ลอง fallback ไปที่ data-video-id
-                        videoId = this.getAttribute('data-video-id') || this.dataset.videoId || '';
-                        console.log('📹 Video ID (direct):', videoId);
-                    }
-
-                    if (!videoId || videoId.trim() === '') {
-                        console.error('❌ ไม่พบ Video ID');
-                        console.error('   URL:', videoUrl);
-                        console.error('   Video ID:', videoId);
-                        alert('❌ ไม่พบ Video ID\n\nURL: ' + videoUrl + '\nVideo ID: ' + videoId);
-                        return;
-                    }
-
-                    console.log('🎮 Player:', player);
-                    console.log('🔧 Player.loadVideoById:', player ? player.loadVideoById : 'undefined');
-
-                    if (player && player.loadVideoById) {
-                        console.log('✅ กำลังโหลดวิดีโอ:', videoId);
-
-                        try {
+                        if (videoId && player && player.loadVideoById) {
+                            // ใช้ YouTube API loadVideoById() แทนการเปลี่ยน src
+                            // จะใช้พารามิเตอร์ที่กำหนดไว้ใน playerVars (rel=0, modestbranding=1, etc.)
                             player.loadVideoById({
                                 videoId: videoId,
                                 startSeconds: 0
                             });
-                            console.log('✅ โหลดวิดีโอสำเร็จ!');
+                            console.log('Loaded video ID:', videoId);
 
-                            // เอฟเฟกต์ scale การ์ด
+                            // Visual feedback
                             this.style.transform = 'scale(0.95)';
                             this.style.transition = 'transform 0.2s';
                             setTimeout(() => {
                                 this.style.transform = '';
                             }, 200);
 
-                            // Scroll ไปที่ YouTube Player
+                            // Scroll to center if needed
                             const centerElement = document.querySelector('.center');
                             if (centerElement) {
-                                console.log('📜 Scrolling to center...');
                                 centerElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                            } else {
-                                console.warn('⚠️ ไม่พบ .center element');
                             }
-                        } catch (error) {
-                            console.error('❌ Error loading video:', error);
-                            alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+                        } else {
+                            console.error('Could not load video. Player:', player, 'Video ID:', videoId);
                         }
                     } else {
-                        console.error('❌ YouTube Player ยังไม่พร้อม');
-                        console.error('   Player:', player);
-                        console.error('   loadVideoById:', player ? player.loadVideoById : 'undefined');
-                        alert('❌ YouTube Player ยังไม่พร้อม กรุณารอสักครู่...');
+                        console.error('No video URL found on card');
                     }
-
-                    console.log('='.repeat(50));
                 });
             });
-
-            console.log('✅ Setup video card listeners เสร็จสิ้น');
         }
 
-        // ========================================
-        // Player State Change - ควบคุมเพลงพื้นหลัง
-        // ========================================
+        // 🎬 ตรวจจับสถานะของ YouTube Player
         function onPlayerStateChange(event) {
-            const muteBtn = document.getElementById('muteBtn');
-            const volumeSlider = document.getElementById('volumeSlider');
-            const volumeLevel = document.getElementById('volumeLevel');
-
+            // YT.PlayerState.ENDED = 0 (วิดีโอเล่นจบ)
             if (event.data === YT.PlayerState.ENDED) {
-                console.log('⏹️ Video ended, stopping at first frame');
+                console.log('Video ended, stopping at first frame');
+                // หยุดวิดีโอและกลับไปที่เฟรมแรก (0 วินาที)
                 player.seekTo(0);
                 player.pauseVideo();
 
-                console.log('⏳ Waiting 30 seconds before resuming background music...');
-                clearTimeout(volumeResumeTimeout);
+                // รอ 30 วินาที ก่อนเปิดเพลงพื้นหลังกลับ
+                console.log('Waiting 30 seconds before resuming background music...');
+                clearTimeout(volumeResumeTimeout); // ลบ timer เก่าถ้ามี
                 volumeResumeTimeout = setTimeout(() => {
-                    console.log('🎵 Resuming background music after 30 seconds');
+                    console.log('Resuming background music after 30 seconds');
                     audio.volume = originalVolume;
-                    if (volumeSlider) volumeSlider.value = originalVolume * 100;
-                    if (volumeLevel) volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
+                    volumeSlider.value = originalVolume * 100;
+                    volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
 
-                    if (muteBtn) {
-                        if (originalVolume < 0.3) {
-                            muteBtn.textContent = '🔈';
-                        } else if (originalVolume < 0.7) {
-                            muteBtn.textContent = '🔉';
-                        } else {
-                            muteBtn.textContent = '🔊';
-                        }
+                    // อัปเดตไอคอน mute button
+                    if (originalVolume < 0.3) {
+                        muteBtn.textContent = '🔈';
+                    } else if (originalVolume < 0.7) {
+                        muteBtn.textContent = '🔉';
+                    } else {
+                        muteBtn.textContent = '🔊';
                     }
 
                     musicWasPausedByVideo = false;
-                }, 30000);
+                }, 30000); // 30 วินาที = 30000 มิลลิวินาที
             }
+            // YT.PlayerState.PLAYING = 1 (วิดีโอกำลังเล่น)
             else if (event.data === YT.PlayerState.PLAYING) {
-                console.log('▶️ Video is playing, setting background music volume to 0');
+                console.log('Video is playing, setting background music volume to 0');
 
+                // ยกเลิก timer ถ้ามีการเล่นวิดีโอใหม่ก่อนที่จะครบ 30 วิ
                 clearTimeout(volumeResumeTimeout);
 
+                // เก็บระดับเสียงเดิมไว้ก่อนปิดเสียง
                 if (audio.volume > 0) {
                     originalVolume = audio.volume;
                 }
 
+                // ตั้งเสียงพื้นหลังเป็น 0 (ไม่ pause แต่ลดเสียงเป็น 0)
                 audio.volume = 0;
-                if (volumeSlider) volumeSlider.value = 0;
-                if (volumeLevel) volumeLevel.textContent = '0%';
-                if (muteBtn) muteBtn.textContent = '🔇';
+                volumeSlider.value = 0;
+                volumeLevel.textContent = '0%';
+                muteBtn.textContent = '🔇';
                 musicWasPausedByVideo = true;
             }
+            // YT.PlayerState.PAUSED = 2 (วิดีโอหยุดชั่วคราว)
             else if (event.data === YT.PlayerState.PAUSED) {
-                console.log('⏸️ Video paused, waiting 30 seconds before resuming background music...');
+                console.log('Video paused, waiting 30 seconds before resuming background music...');
 
-                clearTimeout(volumeResumeTimeout);
+                // รอ 30 วินาที ก่อนเปิดเพลงพื้นหลังกลับ
+                clearTimeout(volumeResumeTimeout); // ลบ timer เก่าถ้ามี
                 volumeResumeTimeout = setTimeout(() => {
-                    console.log('🎵 Resuming background music after 30 seconds of pause');
+                    console.log('Resuming background music after 30 seconds of pause');
                     audio.volume = originalVolume;
-                    if (volumeSlider) volumeSlider.value = originalVolume * 100;
-                    if (volumeLevel) volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
+                    volumeSlider.value = originalVolume * 100;
+                    volumeLevel.textContent = Math.round(originalVolume * 100) + '%';
 
-                    if (muteBtn) {
-                        if (originalVolume < 0.3) {
-                            muteBtn.textContent = '🔈';
-                        } else if (originalVolume < 0.7) {
-                            muteBtn.textContent = '🔉';
-                        } else {
-                            muteBtn.textContent = '🔊';
-                        }
+                    // อัปเดตไอคอน mute button
+                    if (originalVolume < 0.3) {
+                        muteBtn.textContent = '🔈';
+                    } else if (originalVolume < 0.7) {
+                        muteBtn.textContent = '🔉';
+                    } else {
+                        muteBtn.textContent = '🔊';
                     }
 
                     musicWasPausedByVideo = false;
-                }, 30000);
+                }, 30000); // 30 วินาที = 30000 มิลลิวินาที
             }
         }
 
-        // ========================================
-        // Extract YouTube Video ID from URL
-        // ========================================
+        // 🎬 ฟังก์ชันสำหรับแปลง URL เป็น YouTube Video ID
         function getYouTubeVideoId(url) {
-            console.log('🔍 กำลังแยก Video ID จาก:', url);
-
+            // รองรับหลายรูปแบบ URL
             const patterns = [
                 /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\?\/]+)/,
-                /^([a-zA-Z0-9_-]{11})$/
+                /^([a-zA-Z0-9_-]{11})$/ // รองรับ video ID โดยตรง
             ];
 
             for (let pattern of patterns) {
                 const match = url.match(pattern);
                 if (match && match[1]) {
-                    console.log('✅ พบ Video ID:', match[1]);
                     return match[1];
                 }
             }
-
-            console.error('❌ ไม่พบ Video ID ใน URL:', url);
             return null;
         }
 
-        // ========================================
-        // Auto-play Background Music
-        // ========================================
+
+
+        function collapseControls() {
+            musicControls.classList.add('collapsed');
+        }
+
+        function expandControls() {
+            musicControls.classList.remove('collapsed');
+            resetCollapseTimer();
+        }
+
+        function resetCollapseTimer() {
+            clearTimeout(collapseTimeout);
+            collapseTimeout = setTimeout(collapseControls, 2000);
+        }
+
+        function toggleMute() {
+            if (audio.muted) {
+                audio.muted = false;
+                muteBtn.textContent = '🔊';
+            } else {
+                audio.muted = true;
+                muteBtn.textContent = '🔇';
+            }
+            resetCollapseTimer();
+        }
+
+        function changeVolume(value) {
+            audio.volume = value / 100;
+            volumeLevel.textContent = value + '%';
+
+            // อัปเดต originalVolume เมื่อผู้ใช้ปรับเสียงด้วยตัวเอง (แต่ไม่ใช่ตอนที่ YouTube ปรับให้)
+            if (!musicWasPausedByVideo && value > 0) {
+                originalVolume = value / 100;
+            }
+
+            if (value == 0) {
+                muteBtn.textContent = '🔇';
+                audio.muted = true;
+            } else {
+                audio.muted = false;
+                if (value < 30) {
+                    muteBtn.textContent = '🔈';
+                } else if (value < 70) {
+                    muteBtn.textContent = '🔉';
+                } else {
+                    muteBtn.textContent = '🔊';
+                }
+            }
+            resetCollapseTimer();
+        }
+
+        musicControls.addEventListener('mouseenter', expandControls);
+        musicControls.addEventListener('mouseleave', resetCollapseTimer);
+        musicControls.addEventListener('click', expandControls);
+        volumeSlider.addEventListener('input', function () {
+            changeVolume(this.value);
+        });
+
         document.addEventListener('click', function () {
             if (audio.paused && !musicWasPausedByVideo) {
                 audio.play().catch(e => console.log('Auto-play prevented:', e));
             }
         }, { once: true });
 
-        // ========================================
-        // Window Load Event
-        // ========================================
         window.addEventListener('load', function () {
-            console.log('🌐 หน้าเว็บโหลดเสร็จแล้ว');
-
             audio.play().catch(e => {
                 console.log('Auto-play prevented. Click anywhere to start music.');
             });
+            resetCollapseTimer();
 
-            setTimeout(function () {
+            // ✅ Fallback: ตรวจสอบว่า YouTube API โหลดเสร็จแล้วหรือยัง
+            // ถ้า API โหลดเสร็จก่อนที่ onYouTubeIframeAPIReady() จะถูกเรียก (เกิดขึ้นหลัง F5)
+            // จะทำการสร้าง player เองทันที
+            setTimeout(function() {
                 if (typeof YT !== 'undefined' && YT.Player && !player) {
                     console.log('⚠️ YouTube API already loaded, initializing player manually...');
                     onYouTubeIframeAPIReady();
@@ -429,23 +1632,18 @@
                 } else {
                     console.log('✅ Player already initialized');
                 }
-            }, 500);
+            }, 500); // รอ 500ms เพื่อให้ YouTube API โหลดเสร็จ
 
+            // 💬 โหลด YouTube Comments
             loadYouTubeComments('cIJQrqAHpZI');
         });
 
-        // ========================================
-        // Load YouTube Comments
-        // ========================================
+        // 💬 ฟังก์ชันดึง YouTube Comments จาก API
         async function loadYouTubeComments(videoId) {
             const commentsList = document.querySelector('.comments-list');
             const commentsCount = document.querySelector('.comments-count');
 
-            if (!commentsList) {
-                console.log('Comments list element not found');
-                return;
-            }
-
+            // แสดง loading
             commentsList.innerHTML = '<div class="comments-loading">⏳ กำลังโหลดความคิดเห็น...</div>';
 
             try {
@@ -461,10 +1659,10 @@
                     return;
                 }
 
-                if (commentsCount) {
-                    commentsCount.textContent = `(${data.total_comments || data.comments.length})`;
-                }
+                // อัปเดตจำนวน comments
+                commentsCount.textContent = `(${data.total_comments || data.comments.length})`;
 
+                // สร้าง HTML สำหรับ comments โดยใช้รูป profile จริง
                 const commentsHTML = data.comments.map((comment) => {
                     return `
                         <div class="comment-item">
@@ -501,6 +1699,69 @@
                 `;
             }
         }
+
+        // 💬 Bottom Sheet Functions for Mobile Comments
+        function toggleComments() {
+            const commentsBox = document.querySelector('.left');
+            const overlay = document.querySelector('.comments-overlay');
+
+            commentsBox.classList.toggle('show');
+            overlay.classList.toggle('show');
+
+            // ป้องกันการ scroll ของ body เมื่อเปิด bottom sheet
+            if (commentsBox.classList.contains('show')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeComments() {
+            const commentsBox = document.querySelector('.left');
+            const overlay = document.querySelector('.comments-overlay');
+
+            commentsBox.classList.remove('show');
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // 📱 Swipe Down to Close (Mobile Touch Gesture)
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        if (window.innerWidth <= 640) {
+            const commentsBox = document.querySelector('.left');
+
+            commentsBox.addEventListener('touchstart', function(e) {
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            commentsBox.addEventListener('touchend', function(e) {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const swipeDistance = touchEndY - touchStartY;
+
+                // ถ้าปัดลง (swipe down) มากกว่า 100px ให้ปิด bottom sheet
+                if (swipeDistance > 100) {
+                    closeComments();
+                }
+            }
+        }
+
+        // อัปเดตจำนวน comments badge เมื่อโหลดเสร็จ
+        window.addEventListener('load', function() {
+            const commentsCount = document.querySelector('.comments-count');
+            const commentsBadge = document.getElementById('commentsBadge');
+
+            if (commentsCount && commentsBadge) {
+                // ดึงตัวเลขจาก commentsCount (เช่น "(43)" -> "43")
+                const count = commentsCount.textContent.replace(/[()]/g, '').trim();
+                commentsBadge.textContent = count;
+            }
+        });
     </script>
 
 </body>
