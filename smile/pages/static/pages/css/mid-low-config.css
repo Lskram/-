@@ -2,8 +2,7 @@
  * ========================================
  * Mid-Low (Caster Cards) Configuration CSS
  * ========================================
- * ไฟล์นี้ใช้สำหรับปรับแต่ง Caster Cards ใน mid-low.html
- * เปลี่ยนค่าตัวเลขตามต้องการได้ง่ายๆ
+ * Version: 2.0 - Floating Design (ลด background/glow)
  * ========================================
  */
 
@@ -12,93 +11,85 @@
      * 📐 Container Layout & Alignment
      * ======================================== */
     
-    /* Alignment - การจัดวางเนื้อหา */
-    --caster-container-justify: center;        /* แนวตั้ง: flex-start | center | flex-end | space-between */
-    --caster-container-align: center;          /* แนวนอน: flex-start | center | flex-end | stretch */
-    
-    /* Spacing - ระยะห่าง */
-    --caster-container-gap: 50px;              /* ระยะห่างระหว่างการ์ด */
-    
-    /* Behavior - พฤติกรรม */
-    --caster-container-wrap: nowrap;           /* wrap | nowrap (ขึ้นบรรทัดใหม่หรือไม่) */
-    --caster-container-overflow-x: auto;       /* auto | hidden | visible (เลื่อนซ้าย-ขวา) */
-    --caster-container-overflow-y: hidden;     /* auto | hidden | visible (เลื่อนบน-ล่าง) */
+    --caster-container-justify: center;
+    --caster-container-align: center;
+    --caster-container-gap: 50px;
+    --caster-container-wrap: nowrap;
+    --caster-container-overflow-x: auto;
+    --caster-container-overflow-y: hidden;
 
 
     /* ========================================
-     * 🎴 Card Dimensions - ขนาดการ์ด
+     * 🎴 Card Dimensions
      * ======================================== */
     
-    --card-max-width: 280px;                   /* ความกว้างสูงสุดของการ์ด */
-    --card-min-width: 240px;                   /* ความกว้างต่ำสุดของการ์ด */
-    --card-padding: 10px 12px;                 /* ขนาด padding ภายในการ์ด */
-    --card-gap: 12px;                          /* ระยะห่างระหว่างรูปภาพกับข้อมูล */
-    --card-border-width: 2px;                  /* ความหนาของกรอบ */
-    --card-border-radius: 15px;                /* ความโค้งมุมการ์ด */
+    --card-max-width: 280px;
+    --card-min-width: 240px;
+    --card-padding: 10px 12px;
+    --card-gap: 12px;
+    --card-border-width: 1px;  /* ⬅️ ลดจาก 2px */
+    --card-border-radius: 15px;
 
 
     /* ========================================
-     * 🖼️ Profile Image - รูปโปรไฟล์
+     * 🖼️ Profile Image
      * ======================================== */
     
-    --profile-image-size: 55px;                /* ขนาดรูปโปรไฟล์ (width & height) */
-    --profile-border-width: 2px;               /* ความหนาขอบรูป */
-    --profile-border-radius: 50%;              /* ความโค้งมุม (50% = วงกลม) */
+    --profile-image-size: 55px;
+    --profile-border-width: 2px;
+    --profile-border-radius: 50%;
 
 
     /* ========================================
-     * ✍️ Text & Typography - ข้อความ
+     * ✍️ Text & Typography
      * ======================================== */
     
-    /* Caster Name - ชื่อ */
-    --caster-name-font-size: 14px;             /* ขนาดตัวอักษรชื่อ */
-    --caster-name-font-weight: bold;           /* ความหนาตัวอักษร */
-    --caster-name-line-height: 1.2;            /* ความสูงบรรทัด */
-    
-    /* Job Badges - ป้ายตำแหน่งงาน */
-    --job-badge-font-size: 9px;                /* ขนาดตัวอักษร Job */
-    --job-badge-padding: 2px 6px;              /* ขนาด padding ของ badge */
-    --job-badge-border-radius: 6px;            /* ความโค้งมุม badge */
-    --job-badge-border-width: 1px;             /* ความหนากรอบ badge */
+    --caster-name-font-size: 14px;
+    --caster-name-font-weight: bold;
+    --caster-name-line-height: 1.2;
+    --job-badge-font-size: 9px;
+    --job-badge-padding: 2px 6px;
+    --job-badge-border-radius: 6px;
+    --job-badge-border-width: 1px;
 
 
     /* ========================================
-     * 🎯 Social Media Icons - ไอคอนโซเชียล
+     * 🎯 Social Media Icons
      * ======================================== */
     
-    --social-icon-size: 26px;                  /* ขนาดไอคอน (width & height) */
-    --social-icon-padding: 5px;                /* ขนาด padding ภายในไอคอน */
-    --social-icon-border-radius: 50%;          /* ความโค้งมุม (50% = วงกลม) */
+    --social-icon-size: 26px;
+    --social-icon-padding: 5px;
+    --social-icon-border-radius: 50%;
 
 
     /* ========================================
-     * 📏 Internal Gaps - ระยะห่างภายใน
+     * 📏 Internal Gaps
      * ======================================== */
     
-    --card-info-gap: 6px;                      /* ระยะห่างระหว่างชื่อ, Jobs, Icons */
-    --jobs-container-gap: 4px;                 /* ระยะห่างระหว่าง Job Badges */
-    --jobs-margin-top: 2px;                    /* ระยะห่างด้านบนของ Jobs container */
-    --icons-container-gap: 8px;                /* ระยะห่างระหว่างไอคอนโซเชียล */
+    --card-info-gap: 6px;
+    --jobs-container-gap: 4px;
+    --jobs-margin-top: 2px;
+    --icons-container-gap: 8px;
 
 
     /* ========================================
-     * 🎨 Colors & Effects - สีและเอฟเฟกต์
+     * 🎨 Colors & Effects - โปร่งใสมากขึ้น
      * ======================================== */
     
-    /* Card Background */
-    --card-bg-start: rgba(255, 255, 255, 0.08);
-    --card-bg-mid: rgba(255, 255, 255, 0.04);
-    --card-bg-end: rgba(255, 255, 255, 0.08);
+    /* Card Background - ลดความทึบ */
+    --card-bg-start: rgba(255, 255, 255, 0.05);   /* ⬅️ เปลี่ยนจาก 0.08 */
+    --card-bg-mid: rgba(255, 255, 255, 0.02);     /* ⬅️ เปลี่ยนจาก 0.04 */
+    --card-bg-end: rgba(255, 255, 255, 0.05);     /* ⬅️ เปลี่ยนจาก 0.08 */
     
-    /* Card Border */
-    --card-border-color: rgba(255, 255, 255, 0.3);
-    --card-border-color-hover: rgba(255, 255, 255, 0.6);
+    /* Card Border - โปร่งใสมากขึ้น */
+    --card-border-color: rgba(255, 255, 255, 0.15);       /* ⬅️ เปลี่ยนจาก 0.3 */
+    --card-border-color-hover: rgba(255, 255, 255, 0.3);  /* ⬅️ เปลี่ยนจาก 0.6 */
     
-    /* Glow Colors */
-    --glow-color-1: rgba(100, 200, 255, 0.5);   /* สีเรือง 1 */
-    --glow-color-2: rgba(150, 100, 255, 1);     /* สีเรือง 2 */
-    --glow-color-3: rgba(255, 100, 200, 1);     /* สีเรือง 3 */
-    --glow-color-4: rgba(255, 200, 100, 1);     /* สีเรือง 4 */
+    /* Glow Colors - ลดความเข้ม */
+    --glow-color-1: rgba(100, 200, 255, 0.3);   /* ⬅️ เปลี่ยนจาก 0.5 */
+    --glow-color-2: rgba(150, 100, 255, 0.5);
+    --glow-color-3: rgba(255, 100, 200, 0.5);
+    --glow-color-4: rgba(255, 200, 100, 0.5);
     
     /* Job Badge Colors */
     --job-badge-bg-start: rgba(255, 200, 100, 0.2);
@@ -112,22 +103,20 @@
 
 
     /* ========================================
-     * ⚡ Animation Speed - ความเร็ว Animation
+     * ⚡ Animation Speed
      * ======================================== */
     
-    --card-transition-speed: 0.5s;             /* ความเร็วเปลี่ยนสถานะการ์ด */
-    --glow-rotation-speed: 3s;                 /* ความเร็วหมุนแสงรอบการ์ด */
-    --icon-rotation-base: 6s;                  /* ความเร็วหมุนแสงรอบไอคอน */
-    --profile-glow-speed: 3s;                  /* ความเร็ว animation รูปโปรไฟล์ */
+    --card-transition-speed: 0.5s;
+    --glow-rotation-speed: 3s;
+    --icon-rotation-base: 6s;
+    --profile-glow-speed: 3s;
 
 
     /* ========================================
      * 📱 Responsive Breakpoints
      * ======================================== */
     
-    /* Desktop (default) - ใช้ค่าด้านบน */
-    
-    /* Tablet (max-width: 1024px) */
+    /* Tablet */
     --card-max-width-tablet: 100%;
     --card-min-width-tablet: 100%;
     --card-padding-tablet: 12px 15px;
@@ -135,7 +124,7 @@
     --caster-name-font-size-tablet: 15px;
     --social-icon-size-tablet: 28px;
     
-    /* Mobile (max-width: 640px) */
+    /* Mobile */
     --card-padding-mobile: 10px 12px;
     --card-gap-mobile: 12px;
     --profile-image-size-mobile: 50px;
@@ -146,68 +135,13 @@
 
 
     /* ========================================
-     * 🎯 Future-Proof Settings
+     * 🎯 Performance Settings
      * ======================================== */
     
-    /* Scalability - เพิ่มการ์ดได้ไม่จำกัด */
-    --enable-horizontal-scroll: true;          /* เปิด/ปิด scroll แนวนอน */
-    --enable-vertical-scroll: false;           /* เปิด/ปิด scroll แนวตั้ง */
-    
-    /* Performance */
-    --enable-animations: true;                 /* เปิด/ปิด animations ทั้งหมด */
-    --enable-glow-effects: true;               /* เปิด/ปิด เอฟเฟกต์แสงเรือง */
-    
-    /* Accessibility */
-    --focus-outline-width: 3px;                /* ความหนาของกรอบเมื่อ focus */
+    --enable-horizontal-scroll: true;
+    --enable-vertical-scroll: false;
+    --enable-animations: true;
+    --enable-glow-effects: true;
+    --focus-outline-width: 3px;
     --focus-outline-color: rgba(100, 200, 255, 0.8);
 }
-
-
-/* ========================================
- * 🎨 ตัวอย่างการใช้งาน
- * ========================================
- * 
- * 💡 ตัวอย่าง 1: ให้การ์ดเรียงกันในแนวตั้ง
- * --caster-container-wrap: wrap;
- * --caster-container-overflow-x: hidden;
- * --caster-container-overflow-y: auto;
- * 
- * 💡 ตัวอย่าง 2: ให้การ์ดใหญ่ขึ้น
- * --card-max-width: 350px;
- * --card-min-width: 300px;
- * --profile-image-size: 70px;
- * --caster-name-font-size: 16px;
- * 
- * 💡 ตัวอย่าง 3: ปิด animations เพื่อประหยัดทรัพยากร
- * --enable-animations: false;
- * --enable-glow-effects: false;
- */
-
-
-/* ========================================
- * 📝 Documentation
- * ========================================
- * 
- * 🔧 วิธีใช้:
- * 1. แก้ไขค่าใน :root { } ด้านบนตามต้องการ
- * 2. Save ไฟล์
- * 3. Refresh หน้าเว็บ (Ctrl+F5)
- * 
- * ⚠️ หมายเหตุ:
- * - ค่าที่มี px สามารถเปลี่ยนเป็น rem, em, % ได้
- * - ค่า flex-start, center, flex-end ใช้กับ alignment
- * - ค่า rgba() กำหนดสีและความโปร่งใส
- * 
- * 🎯 Best Practices:
- * - ทดสอบบนหน้าจอขนาดต่างๆ หลังแก้ไข
- * - ใช้ค่าพอดี ไม่ควรเกิน viewport
- * - ระวังการ์ดล้นออกนอกพื้นที่
- * 
- * 📊 Performance Tips:
- * - ถ้าการ์ดเยอะ (10+) ควรปิด glow effects
- * - ใช้ nowrap + overflow-x: auto สำหรับหลายการ์ด
- * - ลด animation speed ถ้ารู้สึกหนักเกินไป
- * 
- * ========================================
- */
-

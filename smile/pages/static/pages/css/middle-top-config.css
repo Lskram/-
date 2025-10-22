@@ -2,9 +2,7 @@
  * ========================================
  * Middle-Top (Platform Boxes) Configuration CSS
  * ========================================
- * ไฟล์นี้ใช้สำหรับปรับแต่ง Platform Boxes ใน middle_top.html
- * เปลี่ยนค่าตัวเลขตามต้องการได้ง่ายๆ
- * ⭐ เวอร์ชัน 2.1 - อัปเดตล่าสุด (Tooltip, Spacing, Glow)
+ * Version: 3.0 - Floating Design (ไม่มี background/border)
  * ========================================
  */
 
@@ -13,214 +11,132 @@
      * 📐 Container Layout & Alignment
      * ======================================== */
     
-    /* Grid Layout - การจัดวางกล่อง */
-    --platform-grid-columns: repeat(5, 1fr);   /* จำนวนคอลัมน์ (5 กล่อง) */
-    --platform-container-gap: 15px;            /* ระยะห่างระหว่างกล่อง */
-    --platform-container-width: 100%;          /* ⭐ ความกว้างของ container (100% = เต็มพื้นที่) */
-    --platform-container-height: 100%;         /* ⭐ ความสูงของ container (100% = เต็มพื้นที่) */
-    --platform-container-padding: 15px;        /* ⭐ Padding รอบ container (เพิ่มขึ้น) */
-    
-    /* Alignment - การจัดวางเนื้อหา */
-    --platform-container-justify: center;      /* แนวตั้ง: center | flex-start | flex-end */
-    --platform-container-align: center;        /* แนวนอน: center | flex-start | flex-end */
+    --platform-grid-columns: repeat(5, 1fr);
+    --platform-container-gap: 15px;
+    --platform-container-width: 100%;
+    --platform-container-height: 100%;
+    --platform-container-padding: 15px;
+    --platform-container-justify: center;
+    --platform-container-align: center;
 
 
     /* ========================================
-     * 🎴 Box Dimensions - ขนาดกล่อง
+     * 🎴 Box Dimensions - ลบ background
      * ======================================== */
     
-    --box-width: 100%;                         /* ⭐ ความกว้างกล่อง (100% = เต็มพื้นที่) */
-    --box-height: 100%;                        /* ⭐ ความสูงกล่อง (100% = เต็มพื้นที่) */
-    --box-max-width: 60px;                    /* ⭐ ความกว้างสูงสุด */
-    --box-max-height: 120px;                   /* ⭐ ความสูงสูงสุด */
-    --box-min-width: 80px;                     /* ⭐ ความกว้างต่ำสุด */
-    --box-min-height: 80px;                    /* ⭐ ความสูงต่ำสุด */
-    --box-padding: 20px;                       /* ⭐ Padding ภายในกล่อง */
-    --box-border-radius: 15px;                 /* ความโค้งมุมกล่อง */
-    --box-border-width: 0;                     /* ความหนากรอบ (0 = ไม่มีกรอบ) */
+    --box-width: 100%;
+    --box-height: 100%;
+    --box-max-width: 60px;
+    --box-max-height: 120px;
+    --box-min-width: 80px;
+    --box-min-height: 80px;
+    --box-padding: 20px;
+    --box-border-radius: 15px;
+    --box-border-width: 0;  /* ⬅️ ไม่มีกรอบ */
 
 
     /* ========================================
-     * 🖼️ Icon/Logo Settings - ขนาดไอคอน
+     * 🖼️ Icon/Logo Settings
      * ======================================== */
     
-    --icon-size: 55px;                         /* ⭐ ขนาดไอคอน (เพิ่มขึ้น) */
-    --icon-opacity: 0.9;                       /* ความโปร่งใสปกติ (0-1) */
-    --icon-opacity-hover: 1;                   /* ความโปร่งใสเมื่อ hover (0-1) */
-    
-    /* Special Icon - Joox SVG */
-    --joox-icon-size: 80px;                    /* ⭐ ขนาดไอคอน Joox (เพิ่มขึ้น) */
+    --icon-size: 55px;
+    --icon-opacity: 0.9;
+    --icon-opacity-hover: 1;
+    --joox-icon-size: 80px;
 
 
     /* ========================================
-     * 📏 Internal Spacing - ระยะห่างภายใน
+     * 📏 Internal Spacing
      * ======================================== */
     
-    --box-gap: 5px;                            /* ระยะห่างระหว่าง icon กับข้อความ */
+    --box-gap: 5px;
 
 
     /* ========================================
-     * 🎨 Colors & Effects - สีและเอฟเฟกต์
+     * 🎨 Colors & Effects - โปร่งใส
      * ======================================== */
     
-    /* Box Background - พื้นหลังกล่อง */
-    --box-bg-color: transparent;               /* สีพื้นหลัง */
-    --box-bg-color-hover: rgba(255, 255, 255, 0.05); /* สีพื้นหลังเมื่อ hover */
+    /* Box Background - โปร่งใสทั้งหมด */
+    --box-bg-color: transparent;  /* ⬅️ ไม่มี background */
+    --box-bg-color-hover: rgba(255, 255, 255, 0.05);
     
     /* Icon Filter Effects */
-    --icon-filter: brightness(0) invert(1) opacity(0.9);  /* ทำให้ขาว + โปร่งใส */
-    --icon-filter-hover: brightness(0) invert(1) opacity(1); /* ขาวเต็มที่เมื่อ hover */
+    --icon-filter: brightness(0) invert(1) opacity(0.9);
+    --icon-filter-hover: brightness(0) invert(1) opacity(1);
     
-    /* ⭐ Glow/Shadow Colors - แสงเรืองทุกไอคอน */
-    --icon-glow-color: rgba(255, 255, 255, 0.6);           /* สีเรืองปกติ (ทุกไอคอน) */
-    --icon-glow-color-hover: rgba(255, 255, 255, 0.9);     /* สีเรืองเมื่อ hover */
-    --icon-glow-color-strong: rgba(255, 255, 255, 0.6);    /* สีเรืองแรงเมื่อ hover */
+    /* Glow Colors */
+    --icon-glow-color: rgba(255, 255, 255, 0.6);
+    --icon-glow-color-hover: rgba(255, 255, 255, 0.9);
+    --icon-glow-color-strong: rgba(255, 255, 255, 0.6);
+    --icon-glow-size-default: 8px;
+    --icon-glow-size-hover-1: 15px;
+    --icon-glow-size-hover-2: 25px;
     
-    /* ⭐ Icon Glow Sizes - ขนาดแสงเรือง */
-    --icon-glow-size-default: 8px;             /* ขนาดแสงเรืองปกติ */
-    --icon-glow-size-hover-1: 15px;            /* ชั้นที่ 1 เมื่อ hover */
-    --icon-glow-size-hover-2: 25px;            /* ชั้นที่ 2 เมื่อ hover */
-    
-    /* ⭐ Tooltip Colors & Sizing */
-    --tooltip-bg-color: rgba(0, 0, 0, 0.95);   /* ⭐ พื้นหลัง tooltip (เข้มขึ้น) */
-    --tooltip-text-color: white;               /* สีข้อความ tooltip */
-    --tooltip-border-radius: 10px;             /* ⭐ ความโค้งมุม tooltip (มนมากขึ้น) */
-    --tooltip-padding: 8px 14px;               /* ⭐ Padding ภายใน tooltip */
-    --tooltip-font-size: 13px;                 /* ⭐ ขนาดฟอนต์ tooltip */
-    --tooltip-font-weight: 600;                /* ⭐ ความหนาฟอนต์ */
-    --tooltip-position: center;                /* ⭐ ตำแหน่ง: center (กึ่งกลาง) | top (บน) | bottom (ล่าง) */
-    --tooltip-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(100, 200, 255, 0.3); /* ⭐ เงา tooltip */
-    --tooltip-border-width: 1px;               /* ⭐ ความหนาขอบ */
-    --tooltip-border-color: rgba(255, 255, 255, 0.2); /* ⭐ สีขอบ */
-    --tooltip-letter-spacing: 0.5px;           /* ⭐ ระยะห่างระหว่างตัวอักษร */
+    /* Tooltip Colors */
+    --tooltip-bg-color: rgba(0, 0, 0, 0.95);
+    --tooltip-text-color: white;
+    --tooltip-border-radius: 10px;
+    --tooltip-padding: 8px 14px;
+    --tooltip-font-size: 13px;
+    --tooltip-font-weight: 600;
+    --tooltip-position: center;
+    --tooltip-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(100, 200, 255, 0.3);
+    --tooltip-border-width: 1px;
+    --tooltip-border-color: rgba(255, 255, 255, 0.2);
+    --tooltip-letter-spacing: 0.5px;
 
 
     /* ========================================
-     * ⚡ Animation & Transitions - เอฟเฟกต์
+     * ⚡ Animation & Transitions
      * ======================================== */
     
-    --box-transition-speed: 0.3s;              /* ความเร็วเปลี่ยนสถานะกล่อง */
-    --icon-transition-speed: 0.3s;             /* ความเร็วเปลี่ยนสถานะไอคอน */
-    --tooltip-transition-speed: 0.3s;          /* ความเร็วแสดง tooltip */
-    
-    /* Hover Effects */
-    --box-scale-hover: 1.05;                   /* ขนาดเมื่อ hover (1 = ไม่ขยาย) */
-    --box-translateY-hover: -5px;              /* เลื่อนขึ้นเมื่อ hover */
-    --icon-scale-hover: 1.15;                  /* ขยายไอคอนเมื่อ hover */
-    --tooltip-translateY-hover: -5px;          /* ⭐ เลื่อน tooltip ขึ้นเมื่อ hover */
+    --box-transition-speed: 0.3s;
+    --icon-transition-speed: 0.3s;
+    --tooltip-transition-speed: 0.3s;
+    --box-scale-hover: 1.05;
+    --box-translateY-hover: -5px;
+    --icon-scale-hover: 1.15;
+    --tooltip-translateY-hover: -5px;
 
 
     /* ========================================
      * 📱 Responsive Breakpoints
      * ======================================== */
     
-    /* Desktop (default) - ใช้ค่าด้านบน */
-    
-    /* Tablet (max-width: 1024px) */
-    --platform-grid-columns-tablet: repeat(2, 1fr);  /* 2 กล่องต่อแถว */
+    /* Tablet */
+    --platform-grid-columns-tablet: repeat(2, 1fr);
     --platform-container-width-tablet: 100%;
     --platform-container-gap-tablet: 10px;
-    --platform-container-padding-tablet: 8px;  /* ⭐ เพิ่ม */
+    --platform-container-padding-tablet: 8px;
     --box-height-tablet: 80px;
     --icon-size-tablet: 45px;
     --joox-icon-size-tablet: 65px;
-    --tooltip-font-size-tablet: 10px;          /* ⭐ เพิ่ม */
-    --tooltip-padding-tablet: 5px 10px;        /* ⭐ เพิ่ม */
+    --tooltip-font-size-tablet: 10px;
+    --tooltip-padding-tablet: 5px 10px;
     
-    /* Mobile (max-width: 640px) */
-    --platform-grid-columns-mobile: 1fr;       /* 1 กล่องต่อแถว */
+    /* Mobile */
+    --platform-grid-columns-mobile: 1fr;
     --platform-container-gap-mobile: 8px;
-    --platform-container-padding-mobile: 6px;  /* ⭐ เพิ่ม */
+    --platform-container-padding-mobile: 6px;
     --box-height-mobile: 70px;
     --icon-size-mobile: 40px;
     --joox-icon-size-mobile: 55px;
-    --tooltip-font-size-mobile: 9px;           /* ⭐ เพิ่ม */
-    --tooltip-padding-mobile: 4px 8px;         /* ⭐ เพิ่ม */
+    --tooltip-font-size-mobile: 9px;
+    --tooltip-padding-mobile: 4px 8px;
 
 
     /* ========================================
-     * 🎯 Future-Proof Settings
+     * 🎯 Performance Settings
      * ======================================== */
     
-    /* Scalability - เพิ่มแพลตฟอร์มได้ไม่จำกัด */
-    --enable-new-platforms: true;              /* เปิดรองรับแพลตฟอร์มใหม่ */
-    --max-platforms-per-row: 5;                /* จำนวนสูงสุดต่อแถว */
-    
-    /* Performance */
-    --enable-hover-effects: true;              /* เปิด/ปิด hover effects */
-    --enable-tooltip: true;                    /* เปิด/ปิด tooltip */
-    --enable-glow-effects: true;               /* ⭐ เปิด/ปิด เอฟเฟกต์แสงเรือง (ทุกไอคอน) */
-    
-    /* Accessibility */
-    --focus-outline-width: 3px;                /* ความหนาของกรอบเมื่อ focus */
-    --focus-outline-color: rgba(100, 200, 255, 0.8); /* สีกรอบเมื่อ focus */
-    --focus-outline-offset: 2px;               /* ระยะห่างกรอบจากกล่อง */
-
-
-    /* ========================================
-     * 🎨 Platform-Specific Colors (Optional)
-     * ======================================== */
-    
-    /* สามารถกำหนดสีเฉพาะแต่ละแพลตฟอร์มได้ */
-    --spotify-color: #1DB954;                  /* เขียว Spotify */
-    --apple-music-color: #FA243C;              /* แดง Apple Music */
-    --tidal-color: #000000;                    /* ดำ Tidal */
-    --joox-color: #FF6B6B;                     /* แดงส้ม Joox */
-    --youtube-music-color: #FF0000;            /* แดง YouTube Music */
-
-
-    /* ========================================
-     * 🔧 Advanced Settings
-     * ======================================== */
-    
-    /* Grid Auto-Adjustment */
-    --enable-auto-grid: false;                 /* ปรับ grid อัตโนมัติตามจำนวนกล่อง */
-    
-    /* Container Overflow */
-    --container-overflow: hidden;              /* ⭐ hidden | auto | visible (ป้องกัน tooltip ล้น) */
-    
-    /* Icon Rendering */
-    --icon-rendering-quality: optimizeQuality; /* crisp-edges | optimizeQuality */
+    --enable-new-platforms: true;
+    --max-platforms-per-row: 5;
+    --enable-hover-effects: true;
+    --enable-tooltip: true;
+    --enable-glow-effects: true;
+    --focus-outline-width: 3px;
+    --focus-outline-color: rgba(100, 200, 255, 0.8);
+    --focus-outline-offset: 2px;
+    --container-overflow: hidden;
+    --icon-rendering-quality: optimizeQuality;
 }
-
-
-
-/* ========================================
- * 📝 Documentation
- * ========================================
- * 
- * 🔧 วิธีใช้:
- * 1. แก้ไขค่าใน :root { } ด้านบนตามต้องการ
- * 2. Save ไฟล์
- * 3. Refresh หน้าเว็บ (Ctrl+F5)
- * 
- * ⚠️ หมายเหตุ:
- * - repeat(5, 1fr) = 5 กล่องเท่าๆ กัน
- * - ค่า % อิงจากขนาด parent element
- * - ค่า rgba(r, g, b, a) กำหนดสีและความโปร่งใส
- * 
- * ⭐ อัปเดตใหม่ในเวอร์ชัน 2.1:
- * - เพิ่มแสงเรืองให้ทุกไอคอน (ไม่ใช่แค่ Joox)
- * - Tooltip แสดงด้านบน (ไม่ล้นลงไปด้านล่าง)
- * - ปรับ Container ใช้เต็มพื้นที่ 100%
- * - เพิ่ม Padding และ Overflow control
- * - ปรับขนาด Tooltip ให้เล็กลงและสมดุล
- * 
- * 🎯 Best Practices:
- * - ทดสอบบนหน้าจอขนาดต่างๆ หลังแก้ไข
- * - ใช้ค่าพอดี ไม่ควรใหญ่เกินไป
- * - Backup config เดิมก่อนแก้ไข
- * 
- * 📊 Performance Tips:
- * - ถ้ามีหลายแพลตฟอร์ม (10+) ควรปิด glow effects
- * - ลด transition speed ถ้ารู้สึกหนัก
- * - ใช้ will-change สำหรับ animations ที่ซับซ้อน
- * 
- * 🎨 Design Tips:
- * - ขนาดไอคอนควรสัดส่วนกับกล่อง
- * - ระยะห่างไม่ควรมากหรือน้อยเกินไป
- * - เลือกสีที่เข้ากับ theme หลัก
- * - Tooltip ควรแสดงด้านบนเพื่อไม่ซ้อน Layout อื่น
- * 
- * ========================================
- */

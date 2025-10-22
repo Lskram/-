@@ -37,7 +37,7 @@
         font-weight: 400;
     }
 
-    /* Comments List - เหมือน right_Box.html */
+    /* Comments List */
     .comments-list {
         display: flex;
         flex-direction: column;
@@ -51,8 +51,6 @@
         scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
         position: relative;
         width: 100%;
-
-        /* ⭐ Mask image สำหรับ fade effect */
         -webkit-mask-image: linear-gradient(to bottom,
                 transparent 0%,
                 black 40px,
@@ -63,12 +61,10 @@
                 black 40px,
                 black calc(100% - 40px),
                 transparent 100%);
-
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
     }
 
-    /* Scrollbar */
     .comments-list::-webkit-scrollbar {
         width: 6px;
     }
@@ -86,9 +82,9 @@
         background: rgba(255, 255, 255, 0.5);
     }
 
-    /* ⭐ Comment Card - สไตล์เหมือน video-card ใน right_Box.html */
+    /* Comment Card */
     .comment-item {
-        background: transparent;
+        background: rgba(255, 255, 255, 0.03);
         padding: 12px;
         min-height: auto;
         display: flex;
@@ -103,7 +99,6 @@
         flex-shrink: 0;
     }
 
-    /* ⭐ แสงเรืองเบาๆ เมื่อยังไม่ hover */
     .comment-item::before {
         content: '';
         position: absolute;
@@ -112,32 +107,25 @@
         right: 0;
         bottom: 0;
         background: linear-gradient(135deg,
-                rgba(100, 200, 255, 0.05) 0%,
+                rgba(100, 200, 255, 0.03) 0%,
                 transparent 50%,
-                rgba(150, 100, 255, 0.05) 100%);
+                rgba(150, 100, 255, 0.03) 100%);
         opacity: 0;
         transition: opacity 0.4s ease;
         pointer-events: none;
         z-index: 0;
     }
 
-    /* ⭐ Hover Effect - เหมือน right_Box.html */
     .comment-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.3);
         transform: translateY(-3px) scale(1.02);
-        box-shadow:
-            0 8px 30px rgba(0, 0, 0, 0.5),
-            0 0 40px rgba(100, 200, 255, 0.5),
-            0 0 60px rgba(150, 100, 255, 0.4),
-            0 0 80px rgba(255, 100, 200, 0.3);
     }
 
     .comment-item:hover::before {
         opacity: 1;
     }
 
-    /* Comment Header */
     .comment-header {
         display: flex;
         align-items: center;
@@ -146,7 +134,6 @@
         z-index: 1;
     }
 
-    /* Avatar */
     .comment-avatar {
         width: 40px;
         height: 40px;
@@ -173,13 +160,11 @@
         object-fit: cover;
     }
 
-    /* ⭐ Avatar Hover Effect */
     .comment-item:hover .comment-avatar {
         transform: scale(1.1);
         box-shadow: 0 0 20px rgba(100, 200, 255, 0.8);
     }
 
-    /* Author Info */
     .comment-author-info {
         flex: 1;
         min-width: 0;
@@ -196,7 +181,6 @@
         transition: all 0.3s ease;
     }
 
-    /* ⭐ Author Hover Effect */
     .comment-item:hover .comment-author {
         color: #ffffff;
         text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
@@ -212,7 +196,6 @@
         color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Comment Text */
     .comment-text {
         font-size: 13px;
         line-height: 1.5;
@@ -223,7 +206,6 @@
         z-index: 1;
     }
 
-    /* Comment Actions */
     .comment-actions {
         display: flex;
         align-items: center;
@@ -234,6 +216,7 @@
         z-index: 1;
     }
 
+    /* ⚠️ ลบ backdrop-filter */
     .comment-likes,
     .comment-replies {
         display: flex;
@@ -246,7 +229,6 @@
         border-radius: 8px;
         border: 1px solid rgba(255, 255, 255, 0.15);
         transition: all 0.3s ease;
-        backdrop-filter: blur(5px);
     }
 
     .comment-item:hover .comment-likes,
@@ -267,7 +249,6 @@
         cursor: pointer;
     }
 
-    /* Loading & Empty State */
     .comments-loading,
     .comments-empty {
         text-align: center;
@@ -279,26 +260,6 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* ⭐ Play icon overlay effect (ถ้าต้องการ) */
-    .comment-item::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        right: 15px;
-        transform: translateY(-50%) scale(0);
-        font-size: 20px;
-        opacity: 0;
-        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        pointer-events: none;
-        z-index: 3;
-    }
-
-    .comment-item:hover::after {
-        transform: translateY(-50%) scale(1);
-        opacity: 0.3;
-    }
-
-    /* Responsive */
     @media (max-width: 1024px) {
         .comment-item {
             padding: 10px;
@@ -344,7 +305,6 @@
 </style>
 
 <div class="youtube-comments-container">
-    <!-- Header -->
     <div class="comments-header">
         <h3>
             💬 ความคิดเห็น
@@ -352,11 +312,9 @@
         </h3>
     </div>
 
-    <!-- Comments List -->
     <div class="comments-list">
         {% if comments %}
             {% for comment in comments %}
-            <!-- Comment Item -->
             <div class="comment-item">
                 <div class="comment-header">
                     <div class="comment-avatar">
@@ -381,7 +339,6 @@
             </div>
             {% endfor %}
         {% else %}
-            <!-- Empty State -->
             <div class="comments-empty">
                 <p>😔 ยังไม่มีความคิดเห็น</p>
                 <p style="font-size: 12px; margin-top: 10px;">

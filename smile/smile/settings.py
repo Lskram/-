@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-from decouple import config, Csv
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -22,13 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# Generate a new secret key for production: python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-SECRET_KEY = config('SECRET_KEY')
+SECRET_KEY = 'django-insecure-vpao(!r#_(ycl+crmk31kdt0cqmcxf%k9o4!lp%l@2ggc^f-o0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=False, cast=bool)
+DEBUG = True
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -40,30 +38,21 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django.contrib.sites',  # Required for sitemap
-    'django.contrib.sitemaps',  # Sitemap framework
     'pages',
     'videos',
+    'django_browser_reload',
 ]
-
-# Add django_browser_reload only in development
-if DEBUG:
-    INSTALLED_APPS.append('django_browser_reload')
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # Static files serving
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
-
-# Add django_browser_reload middleware only in development
-if DEBUG:
-    MIDDLEWARE.append('django_browser_reload.middleware.BrowserReloadMiddleware')
 
 ROOT_URLCONF = 'smile.urls'
 
@@ -78,7 +67,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'smile.context_processors.seo_context',  # SEO context processor
             ],
         },
     },
@@ -122,7 +110,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Bangkok'  # ⭐ เปลี่ยนเป็น Bangkok timezone
 
 USE_I18N = True
 
@@ -132,64 +120,44 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
-
-# WhiteNoise configuration for static files
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
-# Media files (User uploads)
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
+# ========================================
 # YouTube Data API v3 Configuration
+# ========================================
 # Get your API key from: https://console.cloud.google.com/apis/credentials
 # Enable YouTube Data API v3 in your Google Cloud project
-# ✅ API Key is now loaded from environment variable (.env file)
-YOUTUBE_API_KEY = config('YOUTUBE_API_KEY', default='')
 
-# Site ID for django.contrib.sites (required for sitemaps)
-SITE_ID = 1
+YOUTUBE_API_KEY = 'AIzaSyCnYU0aflGBxU-7neuaMFBdY49N5B-WnnA'  # ⭐ YouTube Data API v3
 
-# ================================================
-# 🔒 SECURITY SETTINGS FOR PRODUCTION
-# ================================================
 
-# HTTPS and Security Headers (enable in production)
-if not DEBUG:
-    # Force HTTPS (can be disabled for Cloudflare Flexible SSL)
-    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "False") == "True"
+# ========================================
+# YouTube Comments Cache Settings
+# ========================================
 
-    # Enable proxy SSL header support for Cloudflare
-    if os.getenv("SECURE_PROXY_SSL_HEADER", "False") == "True":
-        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# เวลา Cache default (หน่วยเป็นชั่วโมง)
+YOUTUBE_COMMENTS_CACHE_HOURS = 1  # Default: 1 ชั่วโมง
 
-    # HSTS (HTTP Strict Transport Security)
-    SECURE_HSTS_SECONDS = 31536000  # 1 year
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
+# จำนวนคอมเมนท์สูงสุดที่ดึงจาก API
+YOUTUBE_COMMENTS_MAX_RESULTS = 50  # Default: 50 comments
 
-    # Cookie Security (enabled for HTTPS)
-    SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "False") == "True"
-    CSRF_COOKIE_SECURE = os.getenv("CSRF_COOKIE_SECURE", "False") == "True"
 
-    # Content Security
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_BROWSER_XSS_FILTER = True
-    X_FRAME_OPTIONS = 'DENY'
-
-    # Additional Security
-    SECURE_REFERRER_POLICY = 'same-origin'
-
+# ========================================
 # Logging Configuration
+# ========================================
+# สร้างโฟลเดอร์ logs อัตโนมัติ
+
+LOGS_DIR = BASE_DIR / 'logs'
+if not os.path.exists(LOGS_DIR):
+    os.makedirs(LOGS_DIR)
+    print(f"✅ Created logs directory: {LOGS_DIR}")
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -197,28 +165,126 @@ LOGGING = {
         'verbose': {
             'format': '{levelname} {asctime} {module} {message}',
             'style': '{',
+            'datefmt': '%Y-%m-%d %H:%M:%S',
+        },
+        'simple': {
+            'format': '{levelname} {message}',
+            'style': '{',
         },
     },
     'handlers': {
         'console': {
+            'level': 'INFO',
             'class': 'logging.StreamHandler',
-            'formatter': 'verbose',
+            'formatter': 'simple',
         },
         'file': {
+            'level': 'INFO',
             'class': 'logging.FileHandler',
-            'filename': BASE_DIR / 'logs' / 'django.log',
+            'filename': LOGS_DIR / 'youtube_api.log',
             'formatter': 'verbose',
+            'encoding': 'utf-8',
+        },
+        'error_file': {
+            'level': 'ERROR',
+            'class': 'logging.FileHandler',
+            'filename': LOGS_DIR / 'errors.log',
+            'formatter': 'verbose',
+            'encoding': 'utf-8',
         },
     },
-    'root': {
-        'handlers': ['console'],
-        'level': 'INFO',
-    },
     'loggers': {
-        'django': {
-            'handlers': ['console', 'file'] if not DEBUG else ['console'],
+        'videos': {
+            'handlers': ['console', 'file'],
             'level': 'INFO',
+            'propagate': False,
+        },
+        'django': {
+            'handlers': ['console', 'error_file'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'django.request': {
+            'handlers': ['console', 'error_file'],
+            'level': 'ERROR',
             'propagate': False,
         },
     },
 }
+
+
+# ========================================
+# Development Settings
+# ========================================
+
+# แสดง SQL queries ใน Console (สำหรับ Debug)
+if DEBUG:
+    LOGGING['loggers']['django.db.backends'] = {
+        'handlers': ['console'],
+        'level': 'DEBUG',
+        'propagate': False,
+    }
+
+
+# ========================================
+# Production Settings (Comment out สำหรับ Development)
+# ========================================
+
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SECURE = True
+# CSRF_COOKIE_SECURE = True
+# SECURE_BROWSER_XSS_FILTER = True
+# SECURE_CONTENT_TYPE_NOSNIFF = True
+# X_FRAME_OPTIONS = 'DENY'
+
+
+# ========================================
+# Custom Settings
+# ========================================
+
+# ระยะเวลา Session (หน่วยเป็นวินาที)
+SESSION_COOKIE_AGE = 86400  # 24 ชั่วโมง
+
+# Auto Sync Comments เมื่อโหลดหน้าเว็บ
+AUTO_SYNC_COMMENTS_ON_LOAD = True  # True = ดึงอัตโนมัติ, False = ใช้ Cache เท่านั้น
+
+# จำนวนคอมเมนท์ที่แสดงในหน้าเว็บ (None = แสดงทั้งหมด)
+COMMENTS_DISPLAY_LIMIT = None  # หรือ 20, 30, 50
+
+
+# ========================================
+# Notes & Documentation
+# ========================================
+
+"""
+📝 YouTube API Configuration:
+1. Get API Key: https://console.cloud.google.com/apis/credentials
+2. Enable: YouTube Data API v3
+3. Quota: 10,000 units/day (1 request = ~5 units)
+
+📊 Cache Strategy:
+- Default cache time: 1 hour
+- Auto sync on page load if no cache or cache expired
+- Force refresh available via API: /api/youtube-comments/refresh/
+
+📁 Logs:
+- youtube_api.log: YouTube API activities
+- errors.log: Django errors only
+- logs/ folder created automatically
+
+🔒 Security:
+- Change SECRET_KEY in production
+- Enable HTTPS settings in production
+- Never commit API keys to Git
+
+🚀 Performance Tips:
+- Increase YOUTUBE_COMMENTS_CACHE_HOURS for high traffic
+- Use COMMENTS_DISPLAY_LIMIT to limit database queries
+- Monitor YouTube API quota usage
+
+📋 Environment Variables (Recommended for Production):
+import os
+YOUTUBE_API_KEY = os.getenv('YOUTUBE_API_KEY', 'default-key')
+SECRET_KEY = os.getenv('SECRET_KEY', 'default-secret')
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
+"""
