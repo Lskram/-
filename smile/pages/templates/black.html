@@ -65,6 +65,18 @@
     <meta name="theme-color" content="#1a1a2e">
     <meta name="msapplication-TileColor" content="#1a1a2e">
 
+    <!-- 🎯 Favicon - Optimized for Performance -->
+    {% if SITE_SETTINGS.favicon %}
+    <link rel="icon" type="image/png" sizes="16x16" href="/media/site/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ SITE_SETTINGS.favicon.url }}">
+    <link rel="icon" type="image/png" sizes="64x64" href="/media/site/favicon/favicon-64x64.png">
+    <link rel="shortcut icon" href="{{ SITE_SETTINGS.favicon.url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="/media/site/favicon/apple-touch-icon.png">
+    {% else %}
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+    {% endif %}
+
     <style>
         * {
             margin: 0;
@@ -1056,14 +1068,14 @@
             align-items: center;
             justify-content: center;
             height: 90vh;
-            max-height: 800px;
+            max-height: 1200px;
             width: 100%;
             max-width: 400px;
             position: relative;
             overflow: hidden;
         }
 
-        /* คอนเทนเนอร์ของวิดีโอ - แสดง 3 การ์ดพอดี */
+        /* คอนเทนเนอร์ของวิดีโอ - แสดง 4 การ์ดพอดี */
         .video-list-container {
             display: flex;
             flex-direction: column;
@@ -1071,8 +1083,8 @@
             padding: 20px 10px;
             overflow-y: auto;
             overflow-x: hidden;
-            height: calc(260px * 3 + 15px * 2 + 40px);
-            max-height: calc(260px * 3 + 15px * 2 + 40px);
+            height: calc(260px * 4 + 15px * 3 + 40px);
+            max-height: calc(260px * 4 + 15px * 3 + 40px);
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
             margin: auto;
@@ -1168,6 +1180,17 @@
         .business-card.video-card:hover .video-type-item {
             background: rgba(255, 255, 255, 0.2);
             border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 🔔 Pulse Animation for New Comments */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+                background: rgba(255, 80, 120, 1);
+            }
         }
     </style>
 </head>
@@ -1379,10 +1402,14 @@
         // 🎬 YouTube IFrame API Ready
         function onYouTubeIframeAPIReady() {
             console.log('YouTube IFrame API is ready, creating player...');
+
+            // 🎯 ดึงวิดีโอจาก Admin (YOUTUBE_VIDEOS) หรือใช้ default
+            const defaultVideoId = {% if YOUTUBE_VIDEOS.featured.0.youtube_id %}'{{ YOUTUBE_VIDEOS.featured.0.youtube_id }}'{% elif YOUTUBE_VIDEOS.recommended.0.youtube_id %}'{{ YOUTUBE_VIDEOS.recommended.0.youtube_id }}'{% else %}'cIJQrqAHpZI'{% endif %};
+
             player = new YT.Player('youtubeVideo', {
                 height: '100%',
                 width: '100%',
-                videoId: 'cIJQrqAHpZI',  // วิดีโอเริ่มต้น
+                videoId: defaultVideoId,  // วิดีโอจาก Admin
                 playerVars: {
                     'rel': 0,              // ไม่แสดงวิดีโอแนะนำจากช่องอื่น
                     'modestbranding': 1,    // ซ่อนโลโก้ YouTube
@@ -1434,6 +1461,15 @@
                                 startSeconds: 0
                             });
                             console.log('Loaded video ID:', videoId);
+
+                            // 💬 โหลด Comments สำหรับวิดีโอใหม่
+                            loadYouTubeComments(videoId);
+
+                            // 🔄 รีสตาร์ท Auto-Refresh สำหรับวิดีโอใหม่
+                            stopCommentsAutoRefresh();
+                            setTimeout(() => {
+                                startCommentsAutoRefresh();
+                            }, 5000); // รอ 5 วินาทีหลังจากโหลดเสร็จ
 
                             // Visual feedback
                             this.style.transform = 'scale(0.95)';
@@ -1634,17 +1670,33 @@
                 }
             }, 500); // รอ 500ms เพื่อให้ YouTube API โหลดเสร็จ
 
-            // 💬 โหลด YouTube Comments
-            loadYouTubeComments('cIJQrqAHpZI');
+            // 💬 โหลด YouTube Comments จากวิดีโอที่ตั้งค่าไว้ใน Admin
+            loadYouTubeComments(initialVideoId);
+
+            // 🔄 เริ่มต้น Auto-Refresh หลังจากโหลดครั้งแรกเสร็จ 5 วินาที
+            setTimeout(() => {
+                startCommentsAutoRefresh();
+            }, 5000);
         });
 
+        // 💬 ตัวแปรสำหรับ Auto-Refresh Comments
+        const initialVideoId = {% if YOUTUBE_VIDEOS.featured.0.youtube_id %}'{{ YOUTUBE_VIDEOS.featured.0.youtube_id }}'{% elif YOUTUBE_VIDEOS.recommended.0.youtube_id %}'{{ YOUTUBE_VIDEOS.recommended.0.youtube_id }}'{% else %}'cIJQrqAHpZI'{% endif %};
+        let currentVideoId = initialVideoId; // วิดีโอจาก Admin
+        let commentsRefreshInterval = null;
+        let previousCommentCount = 0;
+
         // 💬 ฟังก์ชันดึง YouTube Comments จาก API
-        async function loadYouTubeComments(videoId) {
+        async function loadYouTubeComments(videoId, isRefresh = false) {
             const commentsList = document.querySelector('.comments-list');
             const commentsCount = document.querySelector('.comments-count');
 
-            // แสดง loading
-            commentsList.innerHTML = '<div class="comments-loading">⏳ กำลังโหลดความคิดเห็น...</div>';
+            // เก็บ video ID ปัจจุบัน
+            currentVideoId = videoId;
+
+            // แสดง loading เฉพาะตอนโหลดครั้งแรก
+            if (!isRefresh) {
+                commentsList.innerHTML = '<div class="comments-loading">⏳ กำลังโหลดความคิดเห็น...</div>';
+            }
 
             try {
                 const response = await fetch(`/api/youtube-comments/?video_id=${videoId}`);
@@ -1687,6 +1739,31 @@
                 commentsList.innerHTML = commentsHTML;
                 console.log('✅ Loaded', data.comments.length, 'comments from YouTube API');
 
+                // 🆕 เช็คว่ามีคอมเมนต์ใหม่หรือไม่ (เฉพาะตอน refresh)
+                if (isRefresh && previousCommentCount > 0 && data.comments.length > previousCommentCount) {
+                    const newCommentsCount = data.comments.length - previousCommentCount;
+                    console.log(`🆕 ${newCommentsCount} new comment(s) detected!`);
+
+                    // แสดง notification badge
+                    const commentsBadge = document.getElementById('commentsBadge');
+                    if (commentsBadge) {
+                        commentsBadge.textContent = data.comments.length;
+                        commentsBadge.style.animation = 'pulse 0.5s ease-in-out 3';
+                    }
+
+                    // แสดง notification popup ชั่วคราว
+                    showNewCommentNotification(newCommentsCount);
+                }
+
+                // เก็บจำนวนคอมเมนต์ปัจจุบัน
+                previousCommentCount = data.comments.length;
+
+                // อัปเดต badge บน mobile
+                const commentsBadge = document.getElementById('commentsBadge');
+                if (commentsBadge) {
+                    commentsBadge.textContent = data.comments.length;
+                }
+
             } catch (error) {
                 console.error('❌ Error loading comments:', error);
                 commentsList.innerHTML = `
@@ -1699,6 +1776,85 @@
                 `;
             }
         }
+
+        // 🔄 ฟังก์ชันตั้งค่า Auto-Refresh Comments
+        function startCommentsAutoRefresh() {
+            // ล้าง interval เก่าถ้ามี
+            if (commentsRefreshInterval) {
+                clearInterval(commentsRefreshInterval);
+            }
+
+            // ตั้ง interval ใหม่ - รีเฟรชทุกๆ 15 วินาที (เร็วขึ้น)
+            commentsRefreshInterval = setInterval(() => {
+                console.log('🔄 Auto-refreshing comments for video:', currentVideoId);
+                loadYouTubeComments(currentVideoId, true); // isRefresh = true
+            }, 15000); // 15 วินาที (ลดจาก 30 วินาที)
+
+            console.log('✅ Auto-refresh enabled (every 15 seconds)');
+        }
+
+        // 🛑 ฟังก์ชันหยุด Auto-Refresh
+        function stopCommentsAutoRefresh() {
+            if (commentsRefreshInterval) {
+                clearInterval(commentsRefreshInterval);
+                commentsRefreshInterval = null;
+                console.log('🛑 Auto-refresh stopped');
+            }
+        }
+
+        // 🔔 แสดง notification เมื่อมี comment ใหม่
+        function showNewCommentNotification(count) {
+            // สร้าง notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 12px;
+                font-weight: 600;
+                font-size: 14px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                animation: slideInRight 0.4s ease-out, fadeOut 0.4s ease-in 2.6s;
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(255, 255, 255, 0.3);
+            `;
+            notification.innerHTML = `🆕 ${count} ความคิดเห็นใหม่!`;
+
+            document.body.appendChild(notification);
+
+            // ลบหลังจาก 3 วินาที
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // เพิ่ม CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes fadeOut {
+                from {
+                    opacity: 1;
+                }
+                to {
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
 
         // 💬 Bottom Sheet Functions for Mobile Comments
         function toggleComments() {

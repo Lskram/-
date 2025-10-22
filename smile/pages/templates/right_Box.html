@@ -1,3 +1,4 @@
+{% load custom_filters %}
 <!-- 🟨 กล่องขวา - Video List -->
 <div class="right video-list">
     <!-- Fade overlays -->
@@ -5,8 +6,8 @@
     <div class="fade-bottom"></div>
 
     <div class="video-list-container">
-        {% for video in videos %}
-        <div class="business-card video-card" data-video-url="{{ video.song_url }}">
+        {% for video in YOUTUBE_VIDEOS.all %}
+        <div class="business-card video-card" data-video-url="{{ video.youtube_url }}">
             <!-- Play Icon -->
             <div class="video-play-icon">▶</div>
 
@@ -22,22 +23,17 @@
 
                 <!-- แพลตฟอร์ม, ศิลปิน และประเภท -->
                 <div class="video-meta-info">
-                    <!-- Platform -->
+                    <!-- Platform - Always YouTube -->
                     <div class="video-platform">
-                        {{ video.platform }}
+                        YOUTUBE
                     </div>
 
-                    <!-- ชื่อศิลปิน - Badge สีชมพูคล้าย Youtube -->
+                    <!-- ศิลปิน - Badge สีชมพู -->
+                    {% if video.artist %}
                     <div class="video-artist-badge">
                         {{ video.artist }}
                     </div>
-
-                    <!-- Types - แต่ละ type แยก badge -->
-                    {% for type in video.types.all %}
-                    <div class="video-type-item">
-                        {{ type.name }}
-                    </div>
-                    {% endfor %}
+                    {% endif %}
                 </div>
             </div>
         </div>

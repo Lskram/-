@@ -19,7 +19,10 @@ DEFAULT_META = {
     'keywords': ', '.join([
         # Brand & Company
         'CMM', 'Crystal Music and Media', 'CrystalMusicAndMedia', 'CMM Official', 'CMMStudio', 'Crystal Bridge',
-        'ค่ายเพลงไทย', 'Music Thailand',
+        'คริสตัล มิวสิก แอนด์ มีเดีย', 'ค่ายเพลงไทย', 'Music Thailand', 'สตูดิโอ', 'Music Studio',
+
+        # Songs & Singles
+        'เสียงของหัวใจ', 'Lubb-d-upp', 'ซิงเกิลใหม่', 'เพลงไทย',
 
         # Artists
         'GIFTcyou', 'GIFT', 'Gift C You', 'Gift C You Official', 'Gift Girly Berry', 'GiftGirlyBerry',
@@ -27,10 +30,13 @@ DEFAULT_META = {
         'นักร้องไทย', 'ศิลปินไทย',
 
         # Music Genre & Style
-        'Thai Pop', 'T-Pop', 'TPop', 'Dance Performance', 'DancePerformance',
+        'Thai Pop', 'T-Pop', 'TPop', 'เพลงป๊อป', 'เพลงรัก', 'Love song',
+        'Dance Performance', 'DancePerformance',
         'Girl Group Thailand', 'GirlGroupThailand',
-        'เพลงใหม่ไทย', 'เพลงแดนซ์ไทย', 'Official Music Video', 'OfficialMusicVideo',
-        'Music Video TH', 'MusicVideoTH', 'Music Production', 'MusicProduction',
+        'เพลงใหม่ไทย', 'เพลงแดนซ์ไทย', 'Official Music Video', 'OfficialMusicVideo', 'Official MV',
+        'Music Video TH', 'MusicVideoTH', 'มิวสิกวิดีโอ', 'วิดีโอเพลง',
+        'Lyrics', 'เนื้อเพลง',
+        'Music Production', 'MusicProduction',
 
         # Live Streaming Services
         'GIFT C Live', 'GIFTCLive', 'ทีมไลฟ์สดมืออาชีพ', 'Live ขายของ', 'Liveขายของ',
@@ -89,6 +95,10 @@ FACEBOOK_DOMAIN_VERIFICATION = config('FACEBOOK_DOMAIN_VERIFICATION', default=''
 SOCIAL_MEDIA_HASHTAGS = [
     # Brand & Company
     '#CMM', '#CrystalMusicAndMedia', '#CMMOfficial', '#CMMStudio', '#CrystalBridge',
+    '#คริสตัลมิวสิกแอนด์มีเดีย', '#ค่ายเพลง', '#สตูดิโอ',
+
+    # Songs & Singles
+    '#เสียงของหัวใจ', '#Lubbdupp', '#ซิงเกิลใหม่', '#เพลงไทย',
 
     # Artists
     '#GIFTcyou', '#GIFT', '#GiftCYouOfficial', '#GiftGirlyBerry',
@@ -96,8 +106,11 @@ SOCIAL_MEDIA_HASHTAGS = [
     '#นักร้องไทย', '#ศิลปินไทย',
 
     # Music
-    '#ThaiPop', '#TPop', '#GirlGroupThailand', '#MusicThailand',
-    '#เพลงใหม่ไทย', '#เพลงแดนซ์ไทย', '#DancePerformance', '#OfficialMusicVideo',
+    '#ThaiPop', '#TPop', '#เพลงป๊อป', '#เพลงรัก', '#Lovesong',
+    '#GirlGroupThailand', '#MusicThailand',
+    '#เพลงใหม่ไทย', '#เพลงแดนซ์ไทย', '#DancePerformance',
+    '#OfficialMusicVideo', '#OfficialMV', '#มิวสิกวิดีโอ', '#วิดีโอเพลง',
+    '#Lyrics', '#เนื้อเพลง',
     '#MusicVideoTH', '#MusicProduction',
 
     # Live Streaming
