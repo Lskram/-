@@ -1,49 +1,11 @@
-# Python
-__pycache__/
+.git
+.venv
+__pycache__
 *.py[cod]
-*$py.class
-*.so
-.Python
-.venv/
-venv/
-env/
-ENV/
-
-# Django
 *.log
-db.sqlite3
-db.sqlite3-journal
-/staticfiles/
-/media/
+node_modules
+staticfiles
+*.sqlite3
+Dockerfile*
+docker-compose*.yml
 
-# Environment
-.env
-.env.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Git
-.git/
-.gitignore
-
-# Docker
-Dockerfile
-docker-compose.yml
-.dockerignore
-
-# Documentation
-z.readme/
-*.md
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Testing
-.coverage
-.pytest_cache/
-htmlcov/

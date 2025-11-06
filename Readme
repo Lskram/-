@@ -1,0 +1,7 @@
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install django
+django-admin startproject core .
+python manage.py startapp appname
+python manage.py startapp Sell
+python manage.py runserver
